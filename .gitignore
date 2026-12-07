@@ -1,0 +1,13 @@
+.neon
+.env.local
+node_modules/
+.DS_Store
+dist/
+build/
+
+.env
+.env.*
+backend/node_modules/
+.agents/
+skills-lock.json
+*.log

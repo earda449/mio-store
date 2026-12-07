@@ -1,0 +1,1262 @@
+[
+  {
+    "id": "PLJ-001",
+    "name": "Bodrum Rüzgarı Hasır Omuz Çantası",
+    "slug": "bodrum-ruzgari-hasir-omuz-cantasi",
+    "category": "Plaj Çantaları",
+    "category_slug": "plaj-cantalari",
+    "price": 1250,
+    "rating": 4.7,
+    "review_count": 42,
+    "description": "Doğal hasırdan el işçiliğiyle üretilmiş, deri detaylı geniş omuz çantası. Plaj şıklığınızın vazgeçilmezi.",
+    "image": "images/products/plaj-cantalari/bag-1.png",
+    "specifications": {
+      "material": "Doğal Hasır",
+      "dimensions": "45x35x15 cm",
+      "capacity": "23 L",
+      "color": "Bej / Kahverengi"
+    }
+  },
+  {
+    "id": "PLJ-002",
+    "name": "Alaçatı Marin Kanvas Plaj Çantası",
+    "slug": "alacati-marin-kanvas-plaj-cantasi",
+    "category": "Plaj Çantaları",
+    "category_slug": "plaj-cantalari",
+    "price": 890,
+    "rating": 4.5,
+    "review_count": 58,
+    "description": "Çizgili marin desenli, kalın kanvas kumaştan üretilmiş suya dayanıklı geniş plaj çantası.",
+    "image": "images/products/plaj-cantalari/bag-2.png",
+    "specifications": {
+      "material": "Kanvas",
+      "dimensions": "50x38x18 cm",
+      "capacity": "34 L",
+      "color": "Lacivert / Beyaz"
+    }
+  },
+  {
+    "id": "PLJ-003",
+    "name": "Riviera Püsküllü Jüt Çanta",
+    "slug": "riviera-puskullu-jut-canta",
+    "category": "Plaj Çantaları",
+    "category_slug": "plaj-cantalari",
+    "price": 1100,
+    "rating": 4.6,
+    "review_count": 29,
+    "description": "Bohem tarzı yansıtan püskül detaylı, dayanıklı jüt iplikten örülmüş plaj ve yazlık omuz çantası.",
+    "image": "images/products/plaj-cantalari/bag-3.png",
+    "specifications": {
+      "material": "Jüt İplik",
+      "dimensions": "40x35x12 cm",
+      "capacity": "17 L",
+      "color": "Taba / Naturel"
+    }
+  },
+  {
+    "id": "PLJ-004",
+    "name": "Sunset Büyük Boy Su Geçirmez Çanta",
+    "slug": "sunset-buyuk-boy-su-gecirmez-canta",
+    "category": "Plaj Çantaları",
+    "category_slug": "plaj-cantalari",
+    "price": 950,
+    "rating": 4.4,
+    "review_count": 74,
+    "description": "Islak mayolar ve plaj eşyaları için özel iç astarlı, fermuarlı, su geçirmez plaj çantası.",
+    "image": "images/products/plaj-cantalari/bag-4.png",
+    "specifications": {
+      "material": "İmperteks",
+      "dimensions": "48x40x16 cm",
+      "capacity": "30 L",
+      "color": "Turuncu / Fuşya"
+    }
+  },
+  {
+    "id": "PLJ-005",
+    "name": "Palm Beach Nakışlı Hasır El Çantası",
+    "slug": "palm-beach-nakisli-hasir-el-cantasi",
+    "category": "Plaj Çantaları",
+    "category_slug": "plaj-cantalari",
+    "price": 1350,
+    "rating": 4.8,
+    "review_count": 19,
+    "description": "Palmiye nakış işlemeli, sert formda, mıknatıs kapamalı premium hasır el çantası.",
+    "image": "images/products/plaj-cantalari/bag-5.png",
+    "specifications": {
+      "material": "Doğal Raphia / Hasır",
+      "dimensions": "35x28x10 cm",
+      "capacity": "10 L",
+      "color": "Naturel Altın"
+    }
+  },
+  {
+    "id": "PLJ-006",
+    "name": "Sailor Halat Saplı Çizgili Çanta",
+    "slug": "sailor-halat-sapli-cizgili-canta",
+    "category": "Plaj Çantaları",
+    "category_slug": "plaj-cantalari",
+    "price": 780,
+    "rating": 4.3,
+    "review_count": 85,
+    "description": "Gerçek denizci halatı saplara sahip, yıkanabilir pamuklu kumaştan pratik plaj çantası.",
+    "image": "images/products/plaj-cantalari/bag-6.png",
+    "specifications": {
+      "material": "Pamuklu Kanvas",
+      "dimensions": "42x36x14 cm",
+      "capacity": "21 L",
+      "color": "Kırmızı / Beyaz"
+    }
+  },
+  {
+    "id": "PLJ-007",
+    "name": "Ibiza Bohem File Omuz Çantası",
+    "slug": "ibiza-bohem-file-omuz-cantasi",
+    "category": "Plaj Çantaları",
+    "category_slug": "plaj-cantalari",
+    "price": 690,
+    "rating": 4.2,
+    "review_count": 92,
+    "description": "İçindeki kumları döken, hafif ve esnek yapılı, bohem tarzı file omuz çantası.",
+    "image": "images/products/plaj-cantalari/bag-7.png",
+    "specifications": {
+      "material": "Polyester File",
+      "dimensions": "38x42 cm",
+      "capacity": "15 L",
+      "color": "Siyah / Ekru"
+    }
+  },
+  {
+    "id": "PLJ-008",
+    "name": "Breeze Şeffaf Islak/Kuru Plaj Çantası",
+    "slug": "breeze-seffaf-islak-kuru-plaj-cantasi",
+    "category": "Plaj Çantaları",
+    "category_slug": "plaj-cantalari",
+    "price": 820,
+    "rating": 4.5,
+    "review_count": 33,
+    "description": "Fermuarlı, şeffaf PVC yapısı sayesinde içindekileri kolayca görebileceğiniz modern plaj çantası.",
+    "image": "images/products/plaj-cantalari/bag-8.png",
+    "specifications": {
+      "material": "Şeffaf PVC",
+      "dimensions": "40x30x12 cm",
+      "capacity": "14 L",
+      "color": "Şeffaf / Neon Sarı"
+    }
+  },
+  {
+    "id": "PLJ-009",
+    "name": "Coral Jüt Makrome Detaylı Çanta",
+    "slug": "coral-jut-makrome-detayli-canta",
+    "category": "Plaj Çantaları",
+    "category_slug": "plaj-cantalari",
+    "price": 1150,
+    "rating": 4.7,
+    "review_count": 24,
+    "description": "Ön yüzünde el örgüsü makrome detayı bulunan, şık ve çevre dostu jüt plaj çantası.",
+    "image": "images/products/plaj-cantalari/bag-9.png",
+    "specifications": {
+      "material": "Doğal Jüt",
+      "dimensions": "42x38x10 cm",
+      "capacity": "16 L",
+      "color": "Kiremit / Bej"
+    }
+  },
+  {
+    "id": "PLJ-010",
+    "name": "Tropicana Kanvas Omuz Çantası",
+    "slug": "tropicana-kanvas-omuz-cantasi",
+    "category": "Plaj Çantaları",
+    "category_slug": "plaj-cantalari",
+    "price": 880,
+    "rating": 4.6,
+    "review_count": 61,
+    "description": "Canlı tropikal yaprak desenli, omuzda taşımaya uygun yumuşak kanvas çanta.",
+    "image": "images/products/plaj-cantalari/bag-10.png",
+    "specifications": {
+      "material": "Yumuşak Kanvas",
+      "dimensions": "45x40x12 cm",
+      "capacity": "22 L",
+      "color": "Yeşil / Yaprak Desenli"
+    }
+  },
+  {
+    "id": "TEK-001",
+    "name": "TechPack Pro Darbe Korumalı Laptop Sırt Çantası",
+    "slug": "techpack-pro-darbe-korumali-laptop-sirt-cantasi",
+    "category": "Bilgisayar Çantaları",
+    "category_slug": "bilgisayar-cantalari",
+    "price": 2450,
+    "rating": 4.8,
+    "review_count": 142,
+    "description": "15.6 inç uyumlu, özel darbe emici koruma pedli ve su geçirmez fermuarlı profesyonel bilgisayar çantası.",
+    "image": "images/products/bilgisayar-cantalari/bag-1.png",
+    "specifications": {
+      "material": "Su Geçirmez Polyester",
+      "dimensions": "45x32x15 cm",
+      "capacity": "22 L",
+      "color": "Siyah"
+    }
+  },
+  {
+    "id": "TEK-002",
+    "name": "CyberShield Darbe Emici Laptop Kılıfı",
+    "slug": "cybershield-darbe-emici-laptop-kilifi",
+    "category": "Bilgisayar Çantaları",
+    "category_slug": "bilgisayar-cantalari",
+    "price": 750,
+    "rating": 4.5,
+    "review_count": 189,
+    "description": "Dış darbelere karşı 3 katmanlı koruma sağlayan, kadife iç astarlı 13.3-14 inç bilgisayar kılıfı.",
+    "image": "images/products/bilgisayar-cantalari/bag-2.png",
+    "specifications": {
+      "material": "EVA & Kadife",
+      "dimensions": "35x25x3 cm",
+      "capacity": "3 L",
+      "color": "Koyu Gri"
+    }
+  },
+  {
+    "id": "TEK-003",
+    "name": "NeoSleeve Koruyucu Neopren Kılıf",
+    "slug": "neosleeve-koruyucu-neopren-kilif",
+    "category": "Bilgisayar Çantaları",
+    "category_slug": "bilgisayar-cantalari",
+    "price": 650,
+    "rating": 4.4,
+    "review_count": 210,
+    "description": "Esnek neopren malzemeden üretilmiş, çizilmelere karşı koruyan ultra ince laptop kılıfı.",
+    "image": "images/products/bilgisayar-cantalari/bag-3.png",
+    "specifications": {
+      "material": "Neopren",
+      "dimensions": "34x24x2 cm",
+      "capacity": "2 L",
+      "color": "Lacivert"
+    }
+  },
+  {
+    "id": "TEK-004",
+    "name": "MetroWork Vegan Deri Laptop Çantası",
+    "slug": "metrowork-vegan-deri-laptop-cantasi",
+    "category": "Bilgisayar Çantaları",
+    "category_slug": "bilgisayar-cantalari",
+    "price": 2900,
+    "rating": 4.7,
+    "review_count": 65,
+    "description": "Hem elde hem omuzda taşınabilir, şık vegan deri tasarımlı 15.6 inç uyumlu evrak ve bilgisayar çantası.",
+    "image": "images/products/bilgisayar-cantalari/bag-4.png",
+    "specifications": {
+      "material": "Vegan Deri",
+      "dimensions": "40x30x8 cm",
+      "capacity": "10 L",
+      "color": "Taba"
+    }
+  },
+  {
+    "id": "TEK-005",
+    "name": "Nordic Minimalist Keçe Laptop Kılıfı",
+    "slug": "nordic-minimalist-kece-laptop-kilifi",
+    "category": "Bilgisayar Çantaları",
+    "category_slug": "bilgisayar-cantalari",
+    "price": 850,
+    "rating": 4.4,
+    "review_count": 88,
+    "description": "İskandinav tasarım anlayışıyla üretilmiş, çevre dostu doğal keçe laptop koruyucu.",
+    "image": "images/products/bilgisayar-cantalari/bag-5.png",
+    "specifications": {
+      "material": "Doğal Keçe",
+      "dimensions": "36x26x2.5 cm",
+      "capacity": "2.5 L",
+      "color": "Açık Gri"
+    }
+  },
+  {
+    "id": "TEK-006",
+    "name": "AlphaTech Çok Bölmeli Sırt Çantası",
+    "slug": "alphatech-cok-bolmeli-sirt-cantasi",
+    "category": "Bilgisayar Çantaları",
+    "category_slug": "bilgisayar-cantalari",
+    "price": 2600,
+    "rating": 4.7,
+    "review_count": 115,
+    "description": "İş seyahatleri için ideal, 16 inç laptop bölmeli, powerbank çıkışlı çok fonksiyonlu sırt çantası.",
+    "image": "images/products/bilgisayar-cantalari/bag-6.png",
+    "specifications": {
+      "material": "Balistik Naylon",
+      "dimensions": "47x33x18 cm",
+      "capacity": "28 L",
+      "color": "Antrasit"
+    }
+  },
+  {
+    "id": "TEK-007",
+    "name": "SmartPack USB Girişli Laptop Çantası",
+    "slug": "smartpack-usb-girisli-laptop-cantasi",
+    "category": "Bilgisayar Çantaları",
+    "category_slug": "bilgisayar-cantalari",
+    "price": 2150,
+    "rating": 4.6,
+    "review_count": 94,
+    "description": "Dış kısmında USB şarj portu bulunan, yağmura dayanıklı modern teknoloji sırt çantası.",
+    "image": "images/products/bilgisayar-cantalari/bag-7.png",
+    "specifications": {
+      "material": "İmperteks Kumaş",
+      "dimensions": "44x31x14 cm",
+      "capacity": "19 L",
+      "color": "Haki Yeşil"
+    }
+  },
+  {
+    "id": "TEK-008",
+    "name": "Voyager Seyahat & Laptop Çantası",
+    "slug": "voyager-seyahat-&-laptop-cantasi",
+    "category": "Bilgisayar Çantaları",
+    "category_slug": "bilgisayar-cantalari",
+    "price": 3200,
+    "rating": 4.9,
+    "review_count": 52,
+    "description": "Valiz çekçek aparatlı, 17.3 inç büyük ekran laptop bölmeli, genişleyebilir seyahat bilgisayar çantası.",
+    "image": "images/products/bilgisayar-cantalari/bag-8.png",
+    "specifications": {
+      "material": "Su Geçirmez Oxford Kumaş",
+      "dimensions": "48x35x20 cm",
+      "capacity": "35 L",
+      "color": "Siyah"
+    }
+  },
+  {
+    "id": "TEK-009",
+    "name": "CarbonShield Karbon Dokulu Kılıf",
+    "slug": "carbonshield-karbon-dokulu-kilif",
+    "category": "Bilgisayar Çantaları",
+    "category_slug": "bilgisayar-cantalari",
+    "price": 1100,
+    "rating": 4.5,
+    "review_count": 41,
+    "description": "Karbon fiber dış dokusuyla modern ve teknolojik görünümlü, suya dayanıklı laptop kılıfı.",
+    "image": "images/products/bilgisayar-cantalari/bag-9.png",
+    "specifications": {
+      "material": "Karbon Fiber Desenli PU",
+      "dimensions": "38x27x3 cm",
+      "capacity": "3.5 L",
+      "color": "Karbon Siyah"
+    }
+  },
+  {
+    "id": "TEK-010",
+    "name": "Apex Slim İnce Tasarım Bilgisayar Çantası",
+    "slug": "apex-slim-i̇nce-tasarim-bilgisayar-cantasi",
+    "category": "Bilgisayar Çantaları",
+    "category_slug": "bilgisayar-cantalari",
+    "price": 1650,
+    "rating": 4.4,
+    "review_count": 76,
+    "description": "Gereksiz kalınlık yaratmayan, sadece bilgisayar ve adaptör taşımak isteyenler için ince evrak çantası.",
+    "image": "images/products/bilgisayar-cantalari/bag-10.png",
+    "specifications": {
+      "material": "Polyester",
+      "dimensions": "39x29x5 cm",
+      "capacity": "6 L",
+      "color": "Kül Grisi"
+    }
+  },
+  {
+    "id": "OFS-001",
+    "name": "Executive Klasik Evrak Çantası",
+    "slug": "executive-klasik-evrak-cantasi",
+    "category": "Ofis Çantaları",
+    "category_slug": "ofis-cantalari",
+    "price": 4200,
+    "rating": 4.8,
+    "review_count": 55,
+    "description": "Sert kapaklı, şifreli kilit sistemine sahip geleneksel ve prestijli ofis evrak çantası.",
+    "image": "images/products/ofis-cantalari/bag-1.png",
+    "specifications": {
+      "material": "Suni Deri",
+      "dimensions": "42x32x10 cm",
+      "capacity": "13 L",
+      "color": "Siyah"
+    }
+  },
+  {
+    "id": "OFS-002",
+    "name": "Milano Süet Omuz Çantası",
+    "slug": "milano-suet-omuz-cantasi",
+    "category": "Ofis Çantaları",
+    "category_slug": "ofis-cantalari",
+    "price": 3600,
+    "rating": 4.7,
+    "review_count": 34,
+    "description": "İtalyan esintili süet deri yapısıyla ofis şıklığını tamamlayan kadın omuz çantası.",
+    "image": "images/products/ofis-cantalari/bag-2.png",
+    "specifications": {
+      "material": "Hakiki Süet",
+      "dimensions": "38x30x12 cm",
+      "capacity": "14 L",
+      "color": "Taba"
+    }
+  },
+  {
+    "id": "OFS-003",
+    "name": "Prestige Kadın Evrak Çantası",
+    "slug": "prestige-kadin-evrak-cantasi",
+    "category": "Ofis Çantaları",
+    "category_slug": "ofis-cantalari",
+    "price": 3400,
+    "rating": 4.6,
+    "review_count": 42,
+    "description": "Modern iş kadını için tasarlanmış, tablet ve evrak bölmeli şık evrak çantası.",
+    "image": "images/products/ofis-cantalari/bag-3.png",
+    "specifications": {
+      "material": "Vegan Deri",
+      "dimensions": "39x29x9 cm",
+      "capacity": "10 L",
+      "color": "Bordo"
+    }
+  },
+  {
+    "id": "OFS-004",
+    "name": "Boss Vegan Deri Evrak Çantası",
+    "slug": "boss-vegan-deri-evrak-cantasi",
+    "category": "Ofis Çantaları",
+    "category_slug": "ofis-cantalari",
+    "price": 2800,
+    "rating": 4.5,
+    "review_count": 68,
+    "description": "Çevre dostu vegan deriden üretilmiş, minimalist ve profesyonel iş çantası.",
+    "image": "images/products/ofis-cantalari/bag-4.png",
+    "specifications": {
+      "material": "Vegan Saffiano Deri",
+      "dimensions": "41x30x8 cm",
+      "capacity": "10 L",
+      "color": "Lacivert"
+    }
+  },
+  {
+    "id": "OFS-005",
+    "name": "Oxford Ofis Omuz Çantası",
+    "slug": "oxford-ofis-omuz-cantasi",
+    "category": "Ofis Çantaları",
+    "category_slug": "ofis-cantalari",
+    "price": 1950,
+    "rating": 4.4,
+    "review_count": 79,
+    "description": "Günlük ofis kullanımına uygun, yıpranmaya dayanıklı Oxford kumaştan üretilmiş omuz çantası.",
+    "image": "images/products/ofis-cantalari/bag-5.png",
+    "specifications": {
+      "material": "Oxford Kumaş",
+      "dimensions": "40x31x11 cm",
+      "capacity": "14 L",
+      "color": "Koyu Gri"
+    }
+  },
+  {
+    "id": "OFS-006",
+    "name": "CityChic Bölmeli Kadın Evrak Çantası",
+    "slug": "citychic-bolmeli-kadin-evrak-cantasi",
+    "category": "Ofis Çantaları",
+    "category_slug": "ofis-cantalari",
+    "price": 3100,
+    "rating": 4.6,
+    "review_count": 27,
+    "description": "Dosya, makyaj çantası ve kişisel eşyaları düzenli tutan çok bölmeli modern iş çantası.",
+    "image": "images/products/ofis-cantalari/bag-6.png",
+    "specifications": {
+      "material": "Dokulu Suni Deri",
+      "dimensions": "37x28x13 cm",
+      "capacity": "13 L",
+      "color": "Vizon"
+    }
+  },
+  {
+    "id": "OFS-007",
+    "name": "Signature Deri Portföy Çantası",
+    "slug": "signature-deri-portfoy-cantasi",
+    "category": "Ofis Çantaları",
+    "category_slug": "ofis-cantalari",
+    "price": 2400,
+    "rating": 4.7,
+    "review_count": 31,
+    "description": "Toplantılarda sadece önemli evrak ve tabletinizi taşıyabileceğiniz ince, zarif portföy çanta.",
+    "image": "images/products/ofis-cantalari/bag-7.png",
+    "specifications": {
+      "material": "Hakiki Deri",
+      "dimensions": "34x24x3 cm",
+      "capacity": "2.5 L",
+      "color": "Siyah"
+    }
+  },
+  {
+    "id": "OFS-008",
+    "name": "Prime Unisex Evrak Çantası",
+    "slug": "prime-unisex-evrak-cantasi",
+    "category": "Ofis Çantaları",
+    "category_slug": "ofis-cantalari",
+    "price": 2200,
+    "rating": 4.5,
+    "review_count": 59,
+    "description": "Hem kadın hem erkek kullanımına uygun, kanvas ve deri detaylı modern ofis çantası.",
+    "image": "images/products/ofis-cantalari/bag-8.png",
+    "specifications": {
+      "material": "Kanvas / Deri",
+      "dimensions": "39x28x9 cm",
+      "capacity": "10 L",
+      "color": "Haki / Taba"
+    }
+  },
+  {
+    "id": "OFS-009",
+    "name": "Heritage Deri Ofis Çantası",
+    "slug": "heritage-deri-ofis-cantasi",
+    "category": "Ofis Çantaları",
+    "category_slug": "ofis-cantalari",
+    "price": 4900,
+    "rating": 4.8,
+    "review_count": 18,
+    "description": "Eskitme deri görünümüyle vintage tarzı yansıtan, uzun ömürlü ofis çantası.",
+    "image": "images/products/ofis-cantalari/bag-9.png",
+    "specifications": {
+      "material": "Hakiki Eskitme Deri",
+      "dimensions": "42x31x12 cm",
+      "capacity": "15 L",
+      "color": "Koyu Kahve"
+    }
+  },
+  {
+    "id": "OFS-010",
+    "name": "Diplomat Klasik Deri Çanta",
+    "slug": "diplomat-klasik-deri-canta",
+    "category": "Ofis Çantaları",
+    "category_slug": "ofis-cantalari",
+    "price": 5800,
+    "rating": 4.9,
+    "review_count": 12,
+    "description": "Geleneksel diplomat tarzı, körüklü ve metal tokalı hakiki deri evrak çantası.",
+    "image": "images/products/ofis-cantalari/bag-10.png",
+    "specifications": {
+      "material": "Premium Hakiki Deri",
+      "dimensions": "43x33x14 cm",
+      "capacity": "20 L",
+      "color": "Siyah"
+    }
+  },
+  {
+    "id": "OKL-001",
+    "name": "Campus Classic Sırt Çantası",
+    "slug": "campus-classic-sirt-cantasi",
+    "category": "Okul Çantaları",
+    "category_slug": "okul-cantalari",
+    "price": 950,
+    "rating": 4.6,
+    "review_count": 178,
+    "description": "Üniversite ve lise kullanımı için ideal, defter ve kitaplar için geniş ana bölmeli klasik okul çantası.",
+    "image": "images/products/okul-cantalari/bag-1.png",
+    "specifications": {
+      "material": "Polyester",
+      "dimensions": "42x30x14 cm",
+      "capacity": "18 L",
+      "color": "Bordo"
+    }
+  },
+  {
+    "id": "OKL-002",
+    "name": "Explorer Ergonomik Okul Çantası",
+    "slug": "explorer-ergonomik-okul-cantasi",
+    "category": "Okul Çantaları",
+    "category_slug": "okul-cantalari",
+    "price": 1450,
+    "rating": 4.8,
+    "review_count": 89,
+    "description": "Ortaokul ve ilkokul öğrencileri için omurga sağlığını koruyan pedli, ergonomik sırt çantası.",
+    "image": "images/products/okul-cantalari/bag-2.png",
+    "specifications": {
+      "material": "Ortopedik Polyester",
+      "dimensions": "40x28x16 cm",
+      "capacity": "18 L",
+      "color": "Mavi / Turuncu"
+    }
+  },
+  {
+    "id": "OKL-003",
+    "name": "Academy Çok Gözlü Sırt Çantası",
+    "slug": "academy-cok-gozlu-sirt-cantasi",
+    "category": "Okul Çantaları",
+    "category_slug": "okul-cantalari",
+    "price": 1100,
+    "rating": 4.5,
+    "review_count": 124,
+    "description": "Matara cebi, anahtarlık askısı ve 4 farklı fermuarlı cebiyle son derece organize okul çantası.",
+    "image": "images/products/okul-cantalari/bag-3.png",
+    "specifications": {
+      "material": "Su Geçirmez Naylon",
+      "dimensions": "44x32x15 cm",
+      "capacity": "21 L",
+      "color": "Siyah"
+    }
+  },
+  {
+    "id": "OKL-004",
+    "name": "StudyBuddy Genç Sırt Çantası",
+    "slug": "studybuddy-genc-sirt-cantasi",
+    "category": "Okul Çantaları",
+    "category_slug": "okul-cantalari",
+    "price": 1250,
+    "rating": 4.6,
+    "review_count": 67,
+    "description": "Gençlerin tarzına uygun, pastel renk tonlarında ve önü şeffaf bölmeli okul çantası.",
+    "image": "images/products/okul-cantalari/bag-4.png",
+    "specifications": {
+      "material": "Kanvas",
+      "dimensions": "41x29x13 cm",
+      "capacity": "15 L",
+      "color": "Lilac / Pembe"
+    }
+  },
+  {
+    "id": "OKL-005",
+    "name": "Retro Canvas Okul Çantası",
+    "slug": "retro-canvas-okul-cantasi",
+    "category": "Okul Çantaları",
+    "category_slug": "okul-cantalari",
+    "price": 1350,
+    "rating": 4.7,
+    "review_count": 95,
+    "description": "Deri kayış detaylı, büzgülü ve kapaklı retro tarz kanvas okul sırt çantası.",
+    "image": "images/products/okul-cantalari/bag-5.png",
+    "specifications": {
+      "material": "Mumlanmış Kanvas",
+      "dimensions": "43x31x15 cm",
+      "capacity": "20 L",
+      "color": "Haki Toprak"
+    }
+  },
+  {
+    "id": "OKL-006",
+    "name": "JoyPack Renkli Ortaokul Çantası",
+    "slug": "joypack-renkli-ortaokul-cantasi",
+    "category": "Okul Çantaları",
+    "category_slug": "okul-cantalari",
+    "price": 980,
+    "rating": 4.4,
+    "review_count": 143,
+    "description": "Öğrencilerin enerjisini yansıtan renk bloklu, hafif ve dayanıklı sırt çantası.",
+    "image": "images/products/okul-cantalari/bag-6.png",
+    "specifications": {
+      "material": "Polyester",
+      "dimensions": "41x30x13 cm",
+      "capacity": "16 L",
+      "color": "Renkli Bloklu"
+    }
+  },
+  {
+    "id": "OKL-007",
+    "name": "ActiveSling Tek Askılı Sırt Çantası",
+    "slug": "activesling-tek-askili-sirt-cantasi",
+    "category": "Okul Çantaları",
+    "category_slug": "okul-cantalari",
+    "price": 850,
+    "rating": 4.3,
+    "review_count": 76,
+    "description": "Çapraz takılan, pratik ve hızlı hareket etmeyi sağlayan tek askılı okul/günlük çanta.",
+    "image": "images/products/okul-cantalari/bag-7.png",
+    "specifications": {
+      "material": "Polyester",
+      "dimensions": "38x24x10 cm",
+      "capacity": "9 L",
+      "color": "Sarı / Siyah"
+    }
+  },
+  {
+    "id": "OKL-008",
+    "name": "WonderKid İlkokul Sırt Çantası",
+    "slug": "wonderkid-i̇lkokul-sirt-cantasi",
+    "category": "Okul Çantaları",
+    "category_slug": "okul-cantalari",
+    "price": 1200,
+    "rating": 4.7,
+    "review_count": 52,
+    "description": "Sevimli hayvan figürlü, çocukların ağırlık hissetmemesi için özel hafifletilmiş ilkokul çantası.",
+    "image": "images/products/okul-cantalari/bag-8.png",
+    "specifications": {
+      "material": "Hafif Neopren",
+      "dimensions": "36x26x12 cm",
+      "capacity": "11 L",
+      "color": "Pembe Tavşan"
+    }
+  },
+  {
+    "id": "OKL-009",
+    "name": "Pioneer Lise Omuz Çantası",
+    "slug": "pioneer-lise-omuz-cantasi",
+    "category": "Okul Çantaları",
+    "category_slug": "okul-cantalari",
+    "price": 1050,
+    "rating": 4.4,
+    "review_count": 88,
+    "description": "Postacı modeli, lise öğrencilerinin defter ve tabletlerini rahatça taşıyabileceği omuz çantası.",
+    "image": "images/products/okul-cantalari/bag-9.png",
+    "specifications": {
+      "material": "Kanvas",
+      "dimensions": "38x30x10 cm",
+      "capacity": "11 L",
+      "color": "Asker Yeşili"
+    }
+  },
+  {
+    "id": "OKL-010",
+    "name": "Nova Su Geçirmez Okul Çantası",
+    "slug": "nova-su-gecirmez-okul-cantasi",
+    "category": "Okul Çantaları",
+    "category_slug": "okul-cantalari",
+    "price": 1300,
+    "rating": 4.6,
+    "review_count": 61,
+    "description": "Yoğun yağmurlarda dahi kitapların ıslanmasını engelleyen su geçirmez okul çantası.",
+    "image": "images/products/okul-cantalari/bag-10.png",
+    "specifications": {
+      "material": "Tarımsal PU Kaplama",
+      "dimensions": "43x31x14 cm",
+      "capacity": "19 L",
+      "color": "Lacivert"
+    }
+  },
+  {
+    "id": "GNL-001",
+    "name": "Urban Sling Günlük Omuz Çantası",
+    "slug": "urban-sling-gunluk-omuz-cantasi",
+    "category": "Günlük Çantalar",
+    "category_slug": "gunluk-cantalar",
+    "price": 880,
+    "rating": 4.5,
+    "review_count": 234,
+    "description": "Şehir hayatında telefon, cüzdan ve anahtar gibi temel eşyaları taşımak için çapraz asılan spor çanta.",
+    "image": "images/products/gunluk-cantalar/bag-1.png",
+    "specifications": {
+      "material": "Polyester / Naylon",
+      "dimensions": "32x18x8 cm",
+      "capacity": "4.5 L",
+      "color": "Siyah"
+    }
+  },
+  {
+    "id": "GNL-002",
+    "name": "Casual Tote Kanvas Çanta",
+    "slug": "casual-tote-kanvas-canta",
+    "category": "Günlük Çantalar",
+    "category_slug": "gunluk-cantalar",
+    "price": 680,
+    "rating": 4.4,
+    "review_count": 312,
+    "description": "Günlük market, kütüphane veya alışveriş turları için ideal, çevre dostu geniş kanvas tote çanta.",
+    "image": "images/products/gunluk-cantalar/bag-2.png",
+    "specifications": {
+      "material": "Doğal Kanvas",
+      "dimensions": "38x40x10 cm",
+      "capacity": "15 L",
+      "color": "Ekru / Naturel"
+    }
+  },
+  {
+    "id": "GNL-003",
+    "name": "DailyPack Minimalist Sırt Çantası",
+    "slug": "dailypack-minimalist-sirt-cantasi",
+    "category": "Günlük Çantalar",
+    "category_slug": "gunluk-cantalar",
+    "price": 1200,
+    "rating": 4.7,
+    "review_count": 156,
+    "description": "Sade tasarımıyla her kıyafete uyum sağlayan, hafif günlük sırt çantası.",
+    "image": "images/products/gunluk-cantalar/bag-3.png",
+    "specifications": {
+      "material": "Mat Polyester",
+      "dimensions": "40x28x12 cm",
+      "capacity": "13 L",
+      "color": "Zeytin Yeşili"
+    }
+  },
+  {
+    "id": "GNL-004",
+    "name": "CityWalk Postacı Çantası",
+    "slug": "citywalk-postaci-cantasi",
+    "category": "Günlük Çantalar",
+    "category_slug": "gunluk-cantalar",
+    "price": 1100,
+    "rating": 4.5,
+    "review_count": 98,
+    "description": "Kapaklı tasarımı ve çapraz askısıyla rahat hareket etmenizi sağlayan postacı çantası.",
+    "image": "images/products/gunluk-cantalar/bag-4.png",
+    "specifications": {
+      "material": "Yıkanmış Kanvas",
+      "dimensions": "35x28x9 cm",
+      "capacity": "9 L",
+      "color": "Kahverengi"
+    }
+  },
+  {
+    "id": "GNL-005",
+    "name": "Nomad Deri Bel Çantası",
+    "slug": "nomad-deri-bel-cantasi",
+    "category": "Günlük Çantalar",
+    "category_slug": "gunluk-cantalar",
+    "price": 950,
+    "rating": 4.6,
+    "review_count": 120,
+    "description": "Belde veya göğüste taşınabilir, hakiki deri detaylı şık günlük bel çantası.",
+    "image": "images/products/gunluk-cantalar/bag-5.png",
+    "specifications": {
+      "material": "Yumuşak Suni Deri",
+      "dimensions": "28x14x8 cm",
+      "capacity": "3 L",
+      "color": "Taba"
+    }
+  },
+  {
+    "id": "GNL-006",
+    "name": "Crossbody Soft Günlük Çanta",
+    "slug": "crossbody-soft-gunluk-canta",
+    "category": "Günlük Çantalar",
+    "category_slug": "gunluk-cantalar",
+    "price": 750,
+    "rating": 4.3,
+    "review_count": 145,
+    "description": "Yumuşak dolgulu kumaşı ve hafif yapısıyla vücudu saran çapraz günlük çanta.",
+    "image": "images/products/gunluk-cantalar/bag-6.png",
+    "specifications": {
+      "material": "Pofuduk Naylon",
+      "dimensions": "30x20x10 cm",
+      "capacity": "6 L",
+      "color": "Bulut Grisi"
+    }
+  },
+  {
+    "id": "GNL-007",
+    "name": "Wanderer Kanvas Sırt Çantası",
+    "slug": "wanderer-kanvas-sirt-cantasi",
+    "category": "Günlük Çantalar",
+    "category_slug": "gunluk-cantalar",
+    "price": 1400,
+    "rating": 4.7,
+    "review_count": 72,
+    "description": "Hafta sonu gezileri ve doğa yürüyüşleri için de uygun, geniş günlük sırt çantası.",
+    "image": "images/products/gunluk-cantalar/bag-7.png",
+    "specifications": {
+      "material": "Kalın Kanvas",
+      "dimensions": "44x30x15 cm",
+      "capacity": "20 L",
+      "color": "Haki"
+    }
+  },
+  {
+    "id": "GNL-008",
+    "name": "Everyday Büzgülü Omuz Çantası",
+    "slug": "everyday-buzgulu-omuz-cantasi",
+    "category": "Günlük Çantalar",
+    "category_slug": "gunluk-cantalar",
+    "price": 920,
+    "rating": 4.4,
+    "review_count": 84,
+    "description": "Ağzı büzgülü ip mekanizmalı, spor-şık tasarımlı günlük omuz çantası.",
+    "image": "images/products/gunluk-cantalar/bag-8.png",
+    "specifications": {
+      "material": "Polyester",
+      "dimensions": "35x38 cm",
+      "capacity": "12 L",
+      "color": "Bordo"
+    }
+  },
+  {
+    "id": "GNL-009",
+    "name": "Minimalist Omuz Çantası",
+    "slug": "minimalist-omuz-cantasi",
+    "category": "Günlük Çantalar",
+    "category_slug": "gunluk-cantalar",
+    "price": 1150,
+    "rating": 4.6,
+    "review_count": 62,
+    "description": "Köşeli hatlara sahip, gereksiz hiçbir detayı olmayan minimalist günlük çanta.",
+    "image": "images/products/gunluk-cantalar/bag-9.png",
+    "specifications": {
+      "material": "Sert PU Deri",
+      "dimensions": "26x20x7 cm",
+      "capacity": "3.6 L",
+      "color": "Krem Beyazı"
+    }
+  },
+  {
+    "id": "GNL-010",
+    "name": "ActiveLife Çok Amaçlı Çanta",
+    "slug": "activelife-cok-amacli-canta",
+    "category": "Günlük Çantalar",
+    "category_slug": "gunluk-cantalar",
+    "price": 1300,
+    "rating": 4.5,
+    "review_count": 49,
+    "description": "Hem spor salonuna giderken hem günlük olarak kullanılabilen silindir model çanta.",
+    "image": "images/products/gunluk-cantalar/bag-10.png",
+    "specifications": {
+      "material": "Su Geçirmez Naylon",
+      "dimensions": "42x22x22 cm",
+      "capacity": "20 L",
+      "color": "Lacivert"
+    }
+  },
+  {
+    "id": "TRD-001",
+    "name": "Luna Hilal Omuz Çantası",
+    "slug": "luna-hilal-omuz-cantasi",
+    "category": "Güncel Moda (Trend) Çantalar",
+    "category_slug": "trend-cantalar",
+    "price": 1850,
+    "rating": 4.7,
+    "review_count": 94,
+    "description": "Bu sezonun en popüler hilal formuna sahip, kola oturan şık trend omuz çantası.",
+    "image": "images/products/trend-cantalar/bag-1.png",
+    "specifications": {
+      "material": "Pürüzsüz PU Deri",
+      "dimensions": "28x18x7 cm",
+      "capacity": "3.5 L",
+      "color": "Siyah"
+    }
+  },
+  {
+    "id": "TRD-002",
+    "name": "Cloud Pofuduk El Çantası",
+    "slug": "cloud-pofuduk-el-cantasi",
+    "category": "Güncel Moda (Trend) Çantalar",
+    "category_slug": "trend-cantalar",
+    "price": 1450,
+    "rating": 4.6,
+    "review_count": 112,
+    "description": "Bulut gibi yumuşak dokulu, kapitone dikişli el ve omuz trend çantası.",
+    "image": "images/products/trend-cantalar/bag-2.png",
+    "specifications": {
+      "material": "Kapitone Yumuşak Naylon",
+      "dimensions": "32x22x10 cm",
+      "capacity": "7 L",
+      "color": "Krem"
+    }
+  },
+  {
+    "id": "TRD-003",
+    "name": "Baguette Retro Kol Çantası",
+    "slug": "baguette-retro-kol-cantasi",
+    "category": "Güncel Moda (Trend) Çantalar",
+    "category_slug": "trend-cantalar",
+    "price": 1600,
+    "rating": 4.5,
+    "review_count": 87,
+    "description": "90'lar modasını geri getiren, kısa askılı klasik baget omuz çantası.",
+    "image": "images/products/trend-cantalar/bag-3.png",
+    "specifications": {
+      "material": "Timsah Desenli PU Deri",
+      "dimensions": "26x13x6 cm",
+      "capacity": "2 L",
+      "color": "Çikolata Kahvesi"
+    }
+  },
+  {
+    "id": "TRD-004",
+    "name": "Mini Croco Çapraz Askılı Çanta",
+    "slug": "mini-croco-capraz-askili-canta",
+    "category": "Güncel Moda (Trend) Çantalar",
+    "category_slug": "trend-cantalar",
+    "price": 1300,
+    "rating": 4.4,
+    "review_count": 76,
+    "description": "Kroko kabartma desenli, altın zincir askılı mini trend çanta.",
+    "image": "images/products/trend-cantalar/bag-4.png",
+    "specifications": {
+      "material": "Kroko Desen PU",
+      "dimensions": "20x14x6 cm",
+      "capacity": "1.6 L",
+      "color": "Zümrüt Yeşili"
+    }
+  },
+  {
+    "id": "TRD-005",
+    "name": "Bella Zincirli Omuz Çantası",
+    "slug": "bella-zincirli-omuz-cantasi",
+    "category": "Güncel Moda (Trend) Çantalar",
+    "category_slug": "trend-cantalar",
+    "price": 1980,
+    "rating": 4.7,
+    "review_count": 48,
+    "description": "Kalın altın renkli zincir sapıyla partilerde ve davetlerde göz alıcı bir çanta.",
+    "image": "images/products/trend-cantalar/bag-5.png",
+    "specifications": {
+      "material": "Yumuşak Vegan Deri",
+      "dimensions": "25x16x8 cm",
+      "capacity": "3.2 L",
+      "color": "Kırmızı"
+    }
+  },
+  {
+    "id": "TRD-006",
+    "name": "Nova Metalik El Çantası",
+    "slug": "nova-metalik-el-cantasi",
+    "category": "Güncel Moda (Trend) Çantalar",
+    "category_slug": "trend-cantalar",
+    "price": 1750,
+    "rating": 4.5,
+    "review_count": 33,
+    "description": "Fütüristik metalik gümüş rengiyle bu yılın sokak modası yıldızı el çantası.",
+    "image": "images/products/trend-cantalar/bag-6.png",
+    "specifications": {
+      "material": "Metalik PU Deri",
+      "dimensions": "24x18x8 cm",
+      "capacity": "3.4 L",
+      "color": "Metalik Gümüş"
+    }
+  },
+  {
+    "id": "TRD-007",
+    "name": "Aura Şeffaf Mini Çanta",
+    "slug": "aura-seffaf-mini-canta",
+    "category": "Güncel Moda (Trend) Çantalar",
+    "category_slug": "trend-cantalar",
+    "price": 950,
+    "rating": 4.2,
+    "review_count": 59,
+    "description": "Konser ve etkinlikler için ideal, renkli şeffaf gövdeli mini çanta.",
+    "image": "images/products/trend-cantalar/bag-7.png",
+    "specifications": {
+      "material": "Renkli TPU",
+      "dimensions": "18x12x5 cm",
+      "capacity": "1 L",
+      "color": "Neon Pembe"
+    }
+  },
+  {
+    "id": "TRD-008",
+    "name": "Eclipse Yuvarlak Omuz Çantası",
+    "slug": "eclipse-yuvarlak-omuz-cantasi",
+    "category": "Güncel Moda (Trend) Çantalar",
+    "category_slug": "trend-cantalar",
+    "price": 1500,
+    "rating": 4.4,
+    "review_count": 41,
+    "description": "Daire şeklinde ezber bozan tasarımıyla dikkat çeken omuz çantası.",
+    "image": "images/products/trend-cantalar/bag-8.png",
+    "specifications": {
+      "material": "Sert Form PU",
+      "dimensions": "20x20x7 cm",
+      "capacity": "2.8 L",
+      "color": "Hardal Sarısı"
+    }
+  },
+  {
+    "id": "TRD-009",
+    "name": "Stella Hasır El Çantası",
+    "slug": "stella-hasir-el-cantasi",
+    "category": "Güncel Moda (Trend) Çantalar",
+    "category_slug": "trend-cantalar",
+    "price": 1350,
+    "rating": 4.6,
+    "review_count": 63,
+    "description": "Şehir modasına uyarlanmış, deri kapaklı mini silindir hasır çanta.",
+    "image": "images/products/trend-cantalar/bag-9.png",
+    "specifications": {
+      "material": "İnce Hasır / PU",
+      "dimensions": "22x15x15 cm",
+      "capacity": "4.9 L",
+      "color": "Naturel / Taba"
+    }
+  },
+  {
+    "id": "TRD-010",
+    "name": "Vibe Y2K Tarzı Omuz Çantası",
+    "slug": "vibe-y2k-tarzi-omuz-cantasi",
+    "category": "Güncel Moda (Trend) Çantalar",
+    "category_slug": "trend-cantalar",
+    "price": 1700,
+    "rating": 4.5,
+    "review_count": 52,
+    "description": "Çok sayıda cep ve toka detayıyla Y2K estetiğini yansıtan trend çanta.",
+    "image": "images/products/trend-cantalar/bag-10.png",
+    "specifications": {
+      "material": "Yıkanmış PU Deri",
+      "dimensions": "30x15x9 cm",
+      "capacity": "4 L",
+      "color": "Asfalt Grisi"
+    }
+  },
+  {
+    "id": "PRM-001",
+    "name": "Aurelia Hakiki Deri El Çantası",
+    "slug": "aurelia-hakiki-deri-el-cantasi",
+    "category": "Kaliteli Markalar (Premium Segment)",
+    "category_slug": "premium-segment",
+    "price": 12500,
+    "rating": 4.9,
+    "review_count": 24,
+    "description": "En üst kalite dana derisinden el işçiliğiyle üretilmiş, imza metal logolu lüks çanta.",
+    "image": "images/products/premium-segment/bag-1.png",
+    "specifications": {
+      "material": "Premium Dana Derisi",
+      "dimensions": "30x22x12 cm",
+      "capacity": "8 L",
+      "color": "Gece Siyahı"
+    }
+  },
+  {
+    "id": "PRM-002",
+    "name": "Monte Carlo Lüks Seyahat Çantası",
+    "slug": "monte-carlo-luks-seyahat-cantasi",
+    "category": "Kaliteli Markalar (Premium Segment)",
+    "category_slug": "premium-segment",
+    "price": 18000,
+    "rating": 4.9,
+    "review_count": 12,
+    "description": "Hafta sonu kaçamakları için prestijli, geniş hacimli hakiki deri seyahat valizi.",
+    "image": "images/products/premium-segment/bag-2.png",
+    "specifications": {
+      "material": "Full-Grain Deri",
+      "dimensions": "50x28x25 cm",
+      "capacity": "35 L",
+      "color": "Konyak Kahve"
+    }
+  },
+  {
+    "id": "PRM-003",
+    "name": "Grand Sovereign Evrak Çantası",
+    "slug": "grand-sovereign-evrak-cantasi",
+    "category": "Kaliteli Markalar (Premium Segment)",
+    "category_slug": "premium-segment",
+    "price": 15500,
+    "rating": 4.9,
+    "review_count": 15,
+    "description": "Üst düzey yöneticiler için özel tasarlanmış, kadife astarlı lüks evrak çantası.",
+    "image": "images/products/premium-segment/bag-3.png",
+    "specifications": {
+      "material": "Saffiano Hakiki Deri",
+      "dimensions": "42x31x9 cm",
+      "capacity": "11 L",
+      "color": "Lacivert"
+    }
+  },
+  {
+    "id": "PRM-004",
+    "name": "Elysian Süet Omuz Çantası",
+    "slug": "elysian-suet-omuz-cantasi",
+    "category": "Kaliteli Markalar (Premium Segment)",
+    "category_slug": "premium-segment",
+    "price": 9800,
+    "rating": 4.8,
+    "review_count": 19,
+    "description": "Dokunma hissi uyandıran lüks İtalyan süetinden yapılmış geniş omuz çantası.",
+    "image": "images/products/premium-segment/bag-4.png",
+    "specifications": {
+      "material": "İtalyan Süet Deri",
+      "dimensions": "35x32x15 cm",
+      "capacity": "16 L",
+      "color": "Kiremit Kahve"
+    }
+  },
+  {
+    "id": "PRM-005",
+    "name": "Royal Gold Detaylı Gece Çantası",
+    "slug": "royal-gold-detayli-gece-cantasi",
+    "category": "Kaliteli Markalar (Premium Segment)",
+    "category_slug": "premium-segment",
+    "price": 8500,
+    "rating": 4.8,
+    "review_count": 31,
+    "description": "24 ayar altın kaplama metal aksesuarlara sahip, gece davetleri için lüks portföy.",
+    "image": "images/products/premium-segment/bag-5.png",
+    "specifications": {
+      "material": "Saten / Pirinç Donanım",
+      "dimensions": "22x12x4 cm",
+      "capacity": "1 L",
+      "color": "Siyah / Altın"
+    }
+  },
+  {
+    "id": "PRM-006",
+    "name": "Imperial Hakiki Deri Sırt Çantası",
+    "slug": "imperial-hakiki-deri-sirt-cantasi",
+    "category": "Kaliteli Markalar (Premium Segment)",
+    "category_slug": "premium-segment",
+    "price": 14000,
+    "rating": 4.9,
+    "review_count": 9,
+    "description": "Şehirli profesyoneller için hem lüks hem konforlu hakiki deri sırt çantası.",
+    "image": "images/products/premium-segment/bag-6.png",
+    "specifications": {
+      "material": "Yumuşak Dana Derisi",
+      "dimensions": "42x30x14 cm",
+      "capacity": "17 L",
+      "color": "Kömür Grisi"
+    }
+  },
+  {
+    "id": "PRM-007",
+    "name": "Monarch Sınırlı Üretim Çanta",
+    "slug": "monarch-sinirli-uretim-canta",
+    "category": "Kaliteli Markalar (Premium Segment)",
+    "category_slug": "premium-segment",
+    "price": 22000,
+    "rating": 5.0,
+    "review_count": 6,
+    "description": "Sadece 100 adet üretilmiş, özel seri numaralı ve sertifikalı el yapımı sanat eseri çanta.",
+    "image": "images/products/premium-segment/bag-7.png",
+    "specifications": {
+      "material": "Premium Veg-Tanned Deri",
+      "dimensions": "28x20x10 cm",
+      "capacity": "5.6 L",
+      "color": "Bordo / Maun"
+    }
+  },
+  {
+    "id": "PRM-008",
+    "name": "Saint Germain Zincirli Deri Çanta",
+    "slug": "saint-germain-zincirli-deri-canta",
+    "category": "Kaliteli Markalar (Premium Segment)",
+    "category_slug": "premium-segment",
+    "price": 16500,
+    "rating": 4.9,
+    "review_count": 21,
+    "description": "Kapitone dikişli, ikonik metal zincirli zamansız omuz çantası tasarımı.",
+    "image": "images/products/premium-segment/bag-8.png",
+    "specifications": {
+      "material": "Kuzu Derisi",
+      "dimensions": "26x16x7 cm",
+      "capacity": "2.9 L",
+      "color": "Siyah"
+    }
+  },
+  {
+    "id": "PRM-009",
+    "name": "Venetian El Yapımı Deri Çanta",
+    "slug": "venetian-el-yapimi-deri-canta",
+    "category": "Kaliteli Markalar (Premium Segment)",
+    "category_slug": "premium-segment",
+    "price": 19500,
+    "rating": 4.9,
+    "review_count": 8,
+    "description": "Venedik örgü tekniğiyle (intrecciato) tamamen elde örülmüş benzersiz lüks çanta.",
+    "image": "images/products/premium-segment/bag-9.png",
+    "specifications": {
+      "material": "Örgü Nappa Deri",
+      "dimensions": "34x24x12 cm",
+      "capacity": "9.7 L",
+      "color": "Zeytin Yeşili"
+    }
+  },
+  {
+    "id": "PRM-010",
+    "name": "Renaissance Vintage Çanta",
+    "slug": "renaissance-vintage-canta",
+    "category": "Kaliteli Markalar (Premium Segment)",
+    "category_slug": "premium-segment",
+    "price": 11000,
+    "rating": 4.8,
+    "review_count": 14,
+    "description": "Müze arşivlerindeki klasik modellerden esinlenilerek tasarlanmış vintage deri çanta.",
+    "image": "images/products/premium-segment/bag-10.png",
+    "specifications": {
+      "material": "Eskitme Hakiki Deri",
+      "dimensions": "28x21x9 cm",
+      "capacity": "5.2 L",
+      "color": "Taba"
+    }
+  }
+]

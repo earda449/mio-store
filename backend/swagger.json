@@ -1,0 +1,707 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Mio Store API Documentation",
+    "version": "1.0.0",
+    "description": "Mio Store E-ticaret platformu PostgreSQL & Express backend API dökümantasyonu. Bu panel üzerinden tüm müşteri, sipariş, sepet, kupon, destek ve güvenlik denetim günlüğü (Audit Log) API'lerini canlı olarak test edebilirsiniz."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000",
+      "description": "Ana Sunucu (Port 5000)"
+    },
+    {
+      "url": "http://localhost:5001",
+      "description": "Yedek Sunucu (Port 5001 - macOS AirPlay çakışması durumunda)"
+    }
+  ],
+  "paths": {
+    "/api/products": {
+      "get": {
+        "summary": "Tüm ürünleri listeler",
+        "description": "Veritabanındaki tüm Mio çanta ürünlerini detaylı özellikleri ve kategorileriyle listeler.",
+        "responses": {
+          "200": {
+            "description": "Başarılı ürün listesi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Product"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "summary": "Yeni kullanıcı kaydı oluşturur",
+        "description": "Müşterinin e-posta adresi, kullanıcı adı ve şifresiyle sisteme kaydolmasını sağlar.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["username", "email", "password"],
+                "properties": {
+                  "username": { "type": "string", "description": "Benzersiz kullanıcı adı", "example": "ahmet_yilmaz" },
+                  "email": { "type": "string", "format": "email", "description": "Benzersiz e-posta adresi", "example": "ahmet.yilmaz@gmail.com" },
+                  "password": { "type": "string", "description": "Güvenli kullanıcı şifresi", "example": "MioPass123!" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Kayıt başarıyla oluşturuldu"
+          },
+          "400": {
+            "description": "E-posta veya kullanıcı adı zaten kullanımda"
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "Kullanıcı girişi yapar",
+        "description": "Kullanıcının e-posta adresi ve şifresiyle sisteme giriş yapıp oturum açmasını sağlar.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password"],
+                "properties": {
+                  "email": { "type": "string", "format": "email", "description": "Kayıtlı e-posta adresi", "example": "ahmet.yilmaz@gmail.com" },
+                  "password": { "type": "string", "description": "Kullanıcı şifresi", "example": "MioPass123!" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Giriş başarılı, kullanıcı profil bilgileri döner"
+          },
+          "401": {
+            "description": "Hatalı şifre veya kayıtlı olmayan e-posta adresi"
+          }
+        }
+      }
+    },
+    "/api/auth/google-login": {
+      "post": {
+        "summary": "Google OAuth ile giriş/kayıt yapar",
+        "description": "Google'dan gelen e-posta ve isim doğrulaması bilgilerini alarak üyelik oluşturur veya mevcut hesaba hızlı giriş sağlar.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "name"],
+                "properties": {
+                  "email": { "type": "string", "format": "email", "description": "Google hesabına bağlı e-posta adresi", "example": "ahmet.yilmaz@gmail.com" },
+                  "name": { "type": "string", "description": "Google hesabındaki ad soyad", "example": "Ahmet Yılmaz" },
+                  "picture": { "type": "string", "format": "uri", "description": "Google profil fotoğrafı URL'i", "example": "https://lh3.googleusercontent.com/a/AGNmyxY" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Google ile giriş/kayıt başarılı, kullanıcı bilgileri döner"
+          },
+          "400": {
+            "description": "Eksik parametre hatası"
+          }
+        }
+      }
+    },
+    "/api/users/{id}": {
+      "delete": {
+        "summary": "Kullanıcının kendi hesabını silmesini sağlar",
+        "description": "Kullanıcı kendi isteğiyle hesabını ve ilişkili sepet, favori kayıtlarını veritabanından kalıcı olarak temizler.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Silinecek kullanıcının veritabanı ID'si",
+            "schema": { "type": "integer" },
+            "example": 15
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Hesap ve ilişkili veriler başarıyla silindi"
+          },
+          "404": {
+            "description": "Kullanıcı bulunamadı"
+          }
+        }
+      }
+    },
+    "/api/admin/users/{id}": {
+      "delete": {
+        "summary": "Yönetici paneli üzerinden kullanıcı siler",
+        "description": "Yöneticiler için CRM paneli üzerinden bir kullanıcı hesabını tamamen kaldırma imkanı sunar. Eylem denetim günlüğüne kaydedilir.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Silinecek kullanıcının veritabanı ID'si",
+            "schema": { "type": "integer" },
+            "example": 15
+          },
+          {
+            "name": "x-admin-email",
+            "in": "header",
+            "required": false,
+            "description": "İşlemi gerçekleştiren yöneticinin e-posta adresi (Audit log kimliği için)",
+            "schema": { "type": "string" },
+            "example": "admin@miostore.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Hesap yönetici tarafından silindi"
+          },
+          "404": {
+            "description": "Kullanıcı bulunamadı"
+          }
+        }
+      }
+    },
+    "/api/admin/audit-logs": {
+      "get": {
+        "summary": "Güvenlik ve denetim günlüklerini listeler",
+        "description": "Yöneticilerin CRM üzerindeki son 200 denetim hareketini (giriş, ürün silme, banlama vb.) listeler.",
+        "parameters": [
+          {
+            "name": "x-admin-email",
+            "in": "header",
+            "required": false,
+            "description": "Sorguyu gerçekleştiren yöneticinin e-posta adresi",
+            "schema": { "type": "string" },
+            "example": "admin@miostore.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Son 200 denetim günlüğü kaydı başarıyla getirildi"
+          }
+        }
+      },
+      "post": {
+        "summary": "Yeni bir güvenlik/denetim günlüğü kaydı oluşturur",
+        "description": "Arayüz üzerinden tetiklenen özel eylemleri (Örn: Yönetici çıkışı, başarısız şifre denemesi) denetim kaydı olarak yazar.",
+        "parameters": [
+          {
+            "name": "x-admin-email",
+            "in": "header",
+            "required": false,
+            "description": "Eylemi tetikleyen yöneticinin e-posta adresi",
+            "schema": { "type": "string" },
+            "example": "admin@miostore.com"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["action", "details"],
+                "properties": {
+                  "action": { "type": "string", "description": "Gerçekleştirilen denetim eyleminin başlığı", "example": "Yönetici Çıkışı" },
+                  "details": { "type": "string", "description": "Eylemin detaylı açıklaması", "example": "admin@miostore.com oturumu sonlandırdı." }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Log başarıyla veritabanına kaydedildi"
+          }
+        }
+      }
+    },
+    "/api/admin/coupons": {
+      "post": {
+        "summary": "Yeni indirim kuponu oluşturur",
+        "description": "Yönetici paneli üzerinden kullanılabilir yeni bir indirim kuponu tanımlar.",
+        "parameters": [
+          {
+            "name": "x-admin-email",
+            "in": "header",
+            "required": false,
+            "description": "Kuponu oluşturan yöneticinin e-posta adresi",
+            "schema": { "type": "string" },
+            "example": "admin@miostore.com"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["code", "discountAmount"],
+                "properties": {
+                  "code": { "type": "string", "description": "Benzersiz indirim kuponu kodu (Büyük harfle kaydedilir)", "example": "MIOSUMMER30" },
+                  "discountAmount": { "type": "number", "description": "İndirim miktarı (TL veya yüzde oranına göre değer)", "example": 30 },
+                  "discountType": { "type": "string", "enum": ["flat", "percentage"], "description": "İndirim türü (flat: sabit TL indirimi, percentage: yüzde oranlı indirim)", "default": "flat", "example": "percentage" },
+                  "usageLimit": { "type": "integer", "description": "Kuponun maksimum kullanım adedi sınırı (Sınırsız için null bırakılır)", "example": 250 },
+                  "expiresAt": { "type": "string", "format": "date-time", "description": "Kuponun son geçerlilik tarihi (ISO 8601 formatında)", "example": "2026-08-31T23:59:59.000Z" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Kupon başarıyla oluşturuldu"
+          },
+          "400": {
+            "description": "Bu kupon kodu zaten mevcut"
+          }
+        }
+      }
+    },
+    "/api/admin/coupons/{id}": {
+      "delete": {
+        "summary": "İndirim kuponunu siler",
+        "description": "Kayıtlı bir indirim kuponunu kalıcı olarak veritabanından siler.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Silinecek kuponun benzersiz veritabanı ID'si",
+            "schema": { "type": "integer" },
+            "example": 4
+          },
+          {
+            "name": "x-admin-email",
+            "in": "header",
+            "required": false,
+            "description": "Kuponu silen yöneticinin e-posta adresi",
+            "schema": { "type": "string" },
+            "example": "admin@miostore.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Kupon başarıyla silindi"
+          },
+          "404": {
+            "description": "Kupon bulunamadı"
+          }
+        }
+      }
+    },
+    "/api/admin/support/{id}": {
+      "put": {
+        "summary": "Destek talebi durumunu günceller",
+        "description": "Yöneticiler veya destek temsilcileri için destek talebinin durumunu günceller.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Durumu güncellenecek destek talebinin ID'si",
+            "schema": { "type": "integer" },
+            "example": 8
+          },
+          {
+            "name": "x-admin-email",
+            "in": "header",
+            "required": false,
+            "description": "Durumu güncelleyen personelin e-posta adresi",
+            "schema": { "type": "string" },
+            "example": "destek.ekibi@miostore.com"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["status"],
+                "properties": {
+                  "status": { "type": "string", "enum": ["Açık", "Yanıtlandı", "Kapatıldı"], "description": "Destek talebinin yeni durum bilgisi", "example": "Yanıtlandı" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Destek talebi durumu güncellendi"
+          },
+          "404": {
+            "description": "Destek talebi bulunamadı"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Destek talebini siler",
+        "description": "Bir destek talebini ve ilişkili tüm yanıt konuşmalarını kalıcı olarak veritabanından siler.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Silinecek destek talebinin veritabanı ID'si",
+            "schema": { "type": "integer" },
+            "example": 8
+          },
+          {
+            "name": "x-admin-email",
+            "in": "header",
+            "required": false,
+            "description": "Talebi silen yöneticinin e-posta adresi",
+            "schema": { "type": "string" },
+            "example": "admin@miostore.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Destek talebi başarıyla silindi"
+          },
+          "404": {
+            "description": "Destek talebi bulunamadı"
+          }
+        }
+      }
+    },
+    "/api/cart": {
+      "get": {
+        "summary": "Kullanıcının sepetini getirir",
+        "description": "Verilen kullanıcı ID'sine ait aktif sepet içeriğini ve ürün miktarlarını listeler.",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "description": "Sepeti getirecek kullanıcının ID'si",
+            "schema": { "type": "integer" },
+            "example": 12
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sepet listesi başarıyla getirildi"
+          }
+        }
+      },
+      "post": {
+        "summary": "Sepete ürün ekler veya miktarını günceller",
+        "description": "Müşterinin sepetine ürün eklemesini veya mevcut miktarı artırıp azaltmasını sağlar.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["userId", "productId", "quantity"],
+                "properties": {
+                  "userId": { "type": "integer", "description": "Sepet sahibi kullanıcının ID'si", "example": 12 },
+                  "productId": { "type": "string", "description": "Eklenecek ürünün ID kodu", "example": "PRM-001" },
+                  "quantity": { "type": "integer", "description": "Eklenecek ürün adedi", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sepet başarıyla güncellendi"
+          }
+        }
+      }
+    },
+    "/api/cart/{productId}": {
+      "delete": {
+        "summary": "Sepetten ürün çıkartır",
+        "description": "Belirli bir ürünü kullanıcının aktif sepetinden tamamen çıkartır.",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "description": "Sepetten silinecek ürünün ID kodu",
+            "schema": { "type": "string" },
+            "example": "PRM-001"
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "description": "Sepet sahibi kullanıcının ID'si",
+            "schema": { "type": "integer" },
+            "example": 12
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ürün sepetten başarıyla çıkartıldı"
+          }
+        }
+      }
+    },
+    "/api/cart/clear": {
+      "post": {
+        "summary": "Kullanıcının sepetini temizler",
+        "description": "Kullanıcının sepetindeki tüm ürünleri tek seferde siler (Örn: Sipariş tamamlandıktan sonra).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["userId"],
+                "properties": {
+                  "userId": { "type": "integer", "description": "Sepeti temizlenecek kullanıcının ID'si", "example": 12 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sepet başarıyla temizlendi"
+          }
+        }
+      }
+    },
+    "/api/favorites": {
+      "get": {
+        "summary": "Kullanıcının favori listesini getirir",
+        "description": "Kullanıcının beğendiği ve favorilerine eklediği ürünlerin ID listesini döndürür.",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "description": "Favori listesi istenecek kullanıcının ID'si",
+            "schema": { "type": "integer" },
+            "example": 12
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Favori ürün listesi başarıyla getirildi"
+          }
+        }
+      },
+      "post": {
+        "summary": "Favorilere ürün ekler",
+        "description": "Kullanıcının beğendiği bir ürünü favori listesine eklemesini sağlar.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["userId", "productId"],
+                "properties": {
+                  "userId": { "type": "integer", "description": "Kullanıcı ID'si", "example": 12 },
+                  "productId": { "type": "string", "description": "Favorilere eklenecek ürünün ID kodu", "example": "PRM-001" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ürün favori listesine eklendi"
+          }
+        }
+      }
+    },
+    "/api/favorites/{productId}": {
+      "delete": {
+        "summary": "Favorilerden ürün kaldırır",
+        "description": "Kullanıcının favori listesindeki bir ürünü listeden kaldırır.",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "description": "Favorilerden çıkarılacak ürünün ID kodu",
+            "schema": { "type": "string" },
+            "example": "PRM-001"
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "description": "Kullanıcı ID'si",
+            "schema": { "type": "integer" },
+            "example": 12
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ürün favori listesinden başarıyla kaldırıldı"
+          }
+        }
+      }
+    },
+    "/api/orders": {
+      "post": {
+        "summary": "Yeni sipariş oluşturur",
+        "description": "Müşterinin sepetindeki ürünler için yeni bir satın alım siparişi kaydı oluşturur.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["userId", "totalPrice", "items"],
+                "properties": {
+                  "userId": { "type": "integer", "description": "Siparişi veren kullanıcı ID'si", "example": 12 },
+                  "totalPrice": { "type": "number", "description": "Sipariş toplam tutarı (Kupon indirimi uygulanmış net değer)", "example": 4250 },
+                  "items": {
+                    "type": "array",
+                    "description": "Siparişteki ürünlerin listesi",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string", "example": "PRM-001" },
+                        "name": { "type": "string", "example": "TechPack Pro" },
+                        "price": { "type": "number", "example": 4250 },
+                        "quantity": { "type": "integer", "example": 1 }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Sipariş başarıyla alındı ve faturalandırıldı"
+          }
+        }
+      },
+      "get": {
+        "summary": "Kullanıcının sipariş geçmişini getirir",
+        "description": "Oturum açmış üyenin geçmişte verdiği tüm siparişlerin durumunu ve fatura detaylarını listeler.",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "description": "Sipariş geçmişi getirilecek kullanıcının ID'si",
+            "schema": { "type": "integer" },
+            "example": 12
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Kullanıcının sipariş geçmişi başarıyla listelendi"
+          }
+        }
+      }
+    },
+    "/api/reviews/{productId}": {
+      "get": {
+        "summary": "Ürünün yorumlarını listeler",
+        "description": "Belirli bir ürüne müşteriler tarafından yapılmış olan tüm yazılı yorumları ve puan derecelendirmelerini getirir.",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "description": "Yorumları getirilecek ürünün ID kodu",
+            "schema": { "type": "string" },
+            "example": "PRM-001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ürün yorum listesi başarıyla getirildi"
+          }
+        }
+      },
+      "post": {
+        "summary": "Ürüne yeni yorum ekler",
+        "description": "Oturum açmış bir müşterinin belirli bir ürüne puan verip değerlendirme yorumu yazmasını sağlar.",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "description": "Yorum yazılacak ürünün ID kodu",
+            "schema": { "type": "string" },
+            "example": "PRM-001"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["author", "rating", "text"],
+                "properties": {
+                  "author": { "type": "string", "description": "Yorumu yazan kişinin ismi", "example": "Ahmet Yılmaz" },
+                  "rating": { "type": "integer", "minimum": 1, "maximum": 5, "description": "Ürüne verilen 1-5 arası puan derecesi", "example": 5 },
+                  "text": { "type": "string", "description": "Yorum metni içeriği", "example": "Çantanın deri kalitesi harika, laptop bölmesi çok korunaklı. Kesinlikle tavsiye ederim." }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Yorum başarıyla eklendi"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Product": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "example": "PRM-001" },
+          "name": { "type": "string", "example": "TechPack Pro" },
+          "slug": { "type": "string", "example": "techpack-pro" },
+          "category": { "type": "string", "example": "Bilgisayar Çantaları" },
+          "category_slug": { "type": "string", "example": "bilgisayar-cantalari" },
+          "price": { "type": "number", "example": 4250 },
+          "rating": { "type": "number", "example": 4.8 },
+          "review_count": { "type": "integer", "example": 14 },
+          "description": { "type": "string", "example": "Premium İtalyan derisinden üretilmiş lüks bilgisayar çantası." },
+          "image": { "type": "string", "example": "images/products/premium-segment/bag-1.png" },
+          "specifications": {
+            "type": "object",
+            "properties": {
+              "Malzeme": { "type": "string", "example": "Premium Dana Derisi" },
+              "Genişlik": { "type": "string", "example": "32 cm" },
+              "Yükseklik": { "type": "string", "example": "42 cm" },
+              "Laptop Uyumluluğu": { "type": "string", "example": "16 inç" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

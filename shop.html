@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <script>
+        (function() {
+            const theme = localStorage.getItem('mio_theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mio Store | Premium Çanta Vitrini</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=4.8">
+</head>
+<body>
+
+    <!-- Liquid Glass Background Blobs -->
+    <div class="liquid-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Video Background (Replacing 3D Bag) -->
+    <video autoplay loop muted playsinline class="three-bg-canvas" style="object-fit: cover; opacity: 0.8; filter: contrast(100%);">
+        <source src="images/flower-field.mp4" type="video/mp4">
+        <img src="images/flower-field.jpg" alt="Flower Field Background">
+    </video>
+
+    <!-- Üst Menü / Apple Style Navbar -->
+    <header class="apple-navbar">
+        <div class="navbar-container">
+            <button id="menu-toggle" class="menu-toggle" aria-label="Menüyü Aç">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+
+            <!-- Logo -->
+            <a href="index.html" class="navbar-logo" id="logo-btn" style="display: flex; align-items: center; gap: 4px;">
+                <!-- MIO Monogram Luxury Bag Logo -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right: 2px;">
+                    <path d="M8 8V6a4 4 0 0 1 8 0v2" stroke-linecap="round"></path>
+                    <rect x="4" y="8" width="16" height="12" rx="3" stroke-linejoin="round"></rect>
+                    <path d="M9 16v-3.5l3 2.5 3-2.5V16" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span style="font-weight: 850; font-size: 15px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--apple-dark-text); font-family: var(--font-sans);">MIO</span>
+            </a>
+
+            <!-- Nav Links -->
+            <nav class="navbar-links" id="nav-menu">
+                <a href="#" class="nav-item active" data-target="home">Mağaza</a>
+                <a href="category.html?cat=premium-segment" class="nav-item" data-slug="premium-segment">Premium</a>
+                <a href="category.html?cat=trend-cantalar" class="nav-item" data-slug="trend-cantalar">Trend</a>
+                <a href="category.html?cat=ofis-cantalari" class="nav-item" data-slug="ofis-cantalari">Ofis</a>
+                <a href="category.html?cat=bilgisayar-cantalari" class="nav-item" data-slug="bilgisayar-cantalari">Laptop</a>
+                <a href="category.html?cat=gunluk-cantalar" class="nav-item" data-slug="gunluk-cantalar">Günlük</a>
+                <a href="category.html?cat=okul-cantalari" class="nav-item" data-slug="okul-cantalari">Okul</a>
+                <a href="category.html?cat=plaj-cantalari" class="nav-item" data-slug="plaj-cantalari">Plaj</a>
+            </nav>
+
+            <!-- Nav Actions -->
+            <div class="navbar-actions">
+                <button id="search-trigger-btn" class="navbar-icon-btn" aria-label="Ara">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <button id="cart-toggle-btn" class="navbar-icon-btn cart-btn-relative" aria-label="Sepeti Göster">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="navbar-cart-badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Arama Genişleme Çubuğu (Search Bar Overlay) -->
+        <div class="navbar-search-overlay" id="search-overlay">
+            <div class="search-container">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="search-input" placeholder="Mio Store'da Ara...">
+                <button id="search-close-btn" aria-label="Aramayı Kapat">Kapat</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bilgilendirme / Kampanya Çubuğu (Promo Bar) -->
+    <div class="promo-bar">
+        <p>Şimdi Mio Çanta koleksiyonlarını eğitime özel indirimler ve ücretsiz kargo fırsatıyla satın alabilirsiniz.* <a href="#kategori/okul-cantalari">Daha fazla bilgi edinin <svg class="arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"></polyline></svg></a></p>
+    </div>
+
+    <!-- Mobil Kategori Menüsü (Slide-out Drawer) -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-header">
+            <h3>Koleksiyonlar</h3>
+            <button id="mobile-menu-close" aria-label="Kapat">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="mobile-menu-links">
+            <a href="index.html" class="mobile-nav-item">Ana Sayfa</a>
+            <a href="#" class="mobile-nav-item active" data-target="home">Mağaza Ana Sayfa</a>
+            <a href="category.html?cat=premium-segment" class="mobile-nav-item" data-slug="premium-segment">Premium Serisi</a>
+            <a href="category.html?cat=trend-cantalar" class="mobile-nav-item" data-slug="trend-cantalar">Trend Çantalar</a>
+            <a href="category.html?cat=ofis-cantalari" class="mobile-nav-item" data-slug="ofis-cantalari">Ofis & Evrak</a>
+            <a href="category.html?cat=bilgisayar-cantalari" class="mobile-nav-item" data-slug="bilgisayar-cantalari">Laptop Çantaları</a>
+            <a href="category.html?cat=gunluk-cantalar" class="mobile-nav-item" data-slug="gunluk-cantalar">Günlük Omuz</a>
+            <a href="category.html?cat=okul-cantalari" class="mobile-nav-item" data-slug="okul-cantalari">Okul & Sırt</a>
+            <a href="category.html?cat=plaj-cantalari" class="mobile-nav-item" data-slug="plaj-cantalari">Plaj Çantaları</a>
+        </div>
+    </div>
+
+    <!-- ANA İÇERİK ALANI -->
+    <main class="main-content">
+        
+        <!-- 1. GÖRÜNÜM: ANA SAYFA (APPLE STORE STİLİ) -->
+        <section id="home-view" class="view-section active">
+            
+            <!-- Mağaza Başlık Alanı (Store Header) -->
+            <div class="store-header">
+                <h2 class="store-title">Mio Store</h2>
+                <p class="store-subtitle">En sevdiğiniz çantaları satın almanın en iyi yolu.</p>
+                <div class="store-quick-links">
+                    <a href="javascript:void(0)" id="consult-designer-btn">Bir Tasarımcı ile görüşün <svg class="arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+                    <a href="showroom.html" id="showroom-btn">Mio Showroom'larını inceleyin <svg class="arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+                </div>
+            </div>
+
+            <!-- Yatay Kategori İkonları Slider'ı (Category Icons Slider) -->
+            <div class="category-icons-section">
+                <div class="category-icons-wrapper">
+                    <div class="category-icons-list">
+                        
+                        <!-- 1. Premium -->
+                        <a href="category.html?cat=premium-segment" class="category-icon-item">
+                            <div class="icon-circle">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="12" rx="2" ry="2"></rect><path d="M16 8V6a4 4 0 0 0-8 0v2"></path><circle cx="12" cy="14" r="1.5"></circle></svg>
+                            </div>
+                            <span class="icon-label">Premium Lüks</span>
+                        </a>
+
+                        <!-- 2. Trend -->
+                        <a href="category.html?cat=trend-cantalar" class="category-icon-item">
+                            <div class="icon-circle">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 0 0-7.3 16.8l1.3-1.3A8 8 0 1 1 12 18v2a10 10 0 0 0 0-20z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </div>
+                            <span class="icon-label">Trend Moda</span>
+                        </a>
+
+                        <!-- 3. Ofis -->
+                        <a href="category.html?cat=ofis-cantalari" class="category-icon-item">
+                            <div class="icon-circle">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path><line x1="12" y1="11" x2="12" y2="17"></line></svg>
+                            </div>
+                            <span class="icon-label">Ofis Evrak</span>
+                        </a>
+
+                        <!-- 4. Laptop -->
+                        <a href="category.html?cat=bilgisayar-cantalari" class="category-icon-item">
+                            <div class="icon-circle">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                            </div>
+                            <span class="icon-label">Laptop & Teknoloji</span>
+                        </a>
+
+                        <!-- 5. Günlük -->
+                        <a href="category.html?cat=gunluk-cantalar" class="category-icon-item">
+                            <div class="icon-circle">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 21V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12"></path><path d="M6 12h12"></path></svg>
+                            </div>
+                            <span class="icon-label">Günlük Omuz</span>
+                        </a>
+
+                        <!-- 6. Okul -->
+                        <a href="category.html?cat=okul-cantalari" class="category-icon-item">
+                            <div class="icon-circle">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"></path><path d="M12 4v4"></path><circle cx="12" cy="14" r="2"></circle></svg>
+                            </div>
+                            <span class="icon-label">Okul Sırt</span>
+                        </a>
+
+                        <!-- 7. Plaj -->
+                        <a href="category.html?cat=plaj-cantalari" class="category-icon-item">
+                            <div class="icon-circle">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8A6 6 0 0 0 6 8c0 7 6 13 6 13s6-6 6-13z"></path><circle cx="12" cy="8" r="2"></circle></svg>
+                            </div>
+                            <span class="icon-label">Plaj Hasır</span>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Son Çıkanlar Büyük Kartlar Slider Alanı (Son çıkanlar. Yeniliklere göz atın.) -->
+            <div class="store-slider-section">
+                <div class="store-slider-heading">
+                    <h3>Son çıkanlar. <span>Yeniliklere göz atın.</span></h3>
+                </div>
+                <div class="store-cards-slider" id="store-hero-slider">
+                    
+                    <!-- Kart 1: Aurelia Premium (Black Theme) -->
+                    <div class="store-hero-card theme-dark" style="background-color: #000000;" data-id="PRM-001">
+                        <div class="card-text">
+                            <span class="card-tag">PREMİUM SEGMENT</span>
+                            <h4 class="card-name">Aurelia Deri Çanta</h4>
+                            <p class="card-desc">İtalyan dana derisinden usta saraç dikişleriyle elde üretildi.</p>
+                            <span class="card-price">Fiyat: 12.500 TL</span>
+                        </div>
+                        <div class="card-visual">
+                            <img src="images/products/premium-segment/bag-1.png" alt="Aurelia Deri Çanta" class="card-visual-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div style="display: none;">
+                                <div class="css-bag-custom-large" style="--bag-color: #c5a880; --handle-color: #333;">
+                                    <div class="css-bag-handle-large"></div>
+                                    <div class="css-bag-body-large" style="background: linear-gradient(135deg, #222, #050505);">
+                                        <div class="css-bag-lock-large" style="background-color: #c5a880;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="javascript:void(0)" class="card-overlay-link"></a>
+                    </div>
+
+                    <!-- Kart 2: TechPack Pro (White Theme with Orange badge) -->
+                    <div class="store-hero-card theme-light" style="background-color: #ffffff;" data-id="TEK-001">
+                        <div class="card-text">
+                            <span class="card-tag orange-tag">YENİ</span>
+                            <h4 class="card-name">TechPack Pro</h4>
+                            <p class="card-desc">Darbe emici petler ve USB çıkışlı su geçirmez gövde.</p>
+                            <span class="card-price">Fiyat: 2.450 TL</span>
+                        </div>
+                        <div class="card-visual">
+                            <img src="images/products/bilgisayar-cantalari/bag-1.png" alt="TechPack Pro" class="card-visual-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div style="display: none;">
+                                <div class="css-bag-custom-large" style="--bag-color: #242427;">
+                                    <div class="css-bag-backpack-handle"></div>
+                                    <div class="css-bag-backpack-body" style="background-color: #242427;">
+                                        <div class="css-bag-backpack-pocket"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="javascript:void(0)" class="card-overlay-link"></a>
+                    </div>
+
+                    <!-- Kart 3: Luna Hilal (White Theme) -->
+                    <div class="store-hero-card theme-light" style="background-color: #f5f5f7;" data-id="TRD-001">
+                        <div class="card-text">
+                            <span class="card-tag">TREND</span>
+                            <h4 class="card-name">Luna Hilal Çanta</h4>
+                            <p class="card-desc">Modern geometrisiyle sezonun en çok satan omuz çantası.</p>
+                            <span class="card-price">Fiyat: 1.850 TL</span>
+                        </div>
+                        <div class="card-visual">
+                            <img src="images/products/trend-cantalar/bag-1.png" alt="Luna Hilal Çanta" class="card-visual-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div style="display: none;">
+                                <div class="css-bag-custom-large">
+                                    <div class="css-bag-trend-handle" style="border-color: #a75d5d;"></div>
+                                    <div class="css-bag-trend-body" style="background-color: #a75d5d;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="javascript:void(0)" class="card-overlay-link"></a>
+                    </div>
+
+                    <!-- Kart 4: Bodrum Hasır (White/Beige Theme) -->
+                    <div class="store-hero-card theme-light" style="background-color: #fbf6f0;" data-id="PLJ-001">
+                        <div class="card-text">
+                            <span class="card-tag">PLAJ</span>
+                            <h4 class="card-name">Bodrum Hasır Çanta</h4>
+                            <p class="card-desc">Doğal rafya örgüsü ve taba deri askılı plaj omuz çantası.</p>
+                            <span class="card-price">Fiyat: 1.250 TL</span>
+                        </div>
+                        <div class="card-visual">
+                            <img src="images/products/plaj-cantalari/bag-1.png" alt="Bodrum Hasır Çanta" class="card-visual-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div style="display: none;">
+                                <div class="css-bag-custom-large">
+                                    <div class="css-bag-straw-handle" style="border-color: #d97706;"></div>
+                                    <div class="css-bag-straw-body" style="background: repeating-linear-gradient(45deg, #eab308, #eab308 8px, #d97706 8px, #d97706 16px);"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="javascript:void(0)" class="card-overlay-link"></a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Çok Satanlar Slider Bölümü -->
+            <div class="store-slider-section border-top">
+                <div class="store-slider-heading">
+                    <h3>Çok satanlar. <span>Müşterilerin favorileri.</span></h3>
+                </div>
+                <div class="product-slider-wrapper">
+                    <div class="product-slider" id="bestsellers-slider">
+                        <!-- JS ile doldurulacak -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Öne Çıkan Gerçek Görselli Ürünler Bölümü (Türlerine Göre Gruplanmış) -->
+            <div class="store-slider-section border-top">
+                <div class="store-slider-heading">
+                    <h3>Koleksiyonlarımıza Göz Atın. <span>Türlerine göre ayrılmış gerçek fotoğraflı ürünler.</span></h3>
+                </div>
+                <div id="featured-by-category-container">
+                    <!-- JS ile dinamik olarak her kategori için başlık ve ızgara oluşturulacak -->
+                </div>
+            </div>
+
+            <!-- Bülten Aboneliği (Newsletter - Apple Style Card) -->
+            <div class="store-newsletter-section">
+                <div class="newsletter-card-apple">
+                    <h3>En yeni duyuruları kaçırmayın.</h3>
+                    <p>Bültenimize kaydolun, yeni çıkan lüks koleksiyonlardan ve sadece abonelere özel %15 indirimden ilk siz haberdar olun.</p>
+                    <form id="newsletter-form" class="newsletter-form-apple">
+                        <input type="email" placeholder="E-posta adresiniz" required id="newsletter-email">
+                        <button type="submit" class="btn-apple-submit">Abone Ol</button>
+                    </form>
+                    <span id="newsletter-message" class="newsletter-msg"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. GÖRÜNÜM: KATEGORİ SAYFASI (APPLE STİLİ AKSESUAR VİTRİNİ) -->
+        <section id="category-view" class="view-section">
+            <div class="category-page-header">
+                <div>
+                    <span class="category-breadcrumbs">Mio Store / <span id="breadcrumb-category">Koleksiyon</span></span>
+                    <h2 class="category-title" id="category-page-title">Çantalar</h2>
+                </div>
+                <div class="category-actions">
+                    <span class="product-count-label" id="product-count-text">0 Ürün</span>
+                    <select id="sort-select" class="sort-select">
+                        <option value="default">Sıralama Seçiniz</option>
+                        <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+                        <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+                        <option value="rating-desc">En Yüksek Puanlılar</option>
+                        <option value="reviews-desc">En Çok Yorum Alanlar</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="category-layout">
+                <!-- Filtre Sidebar -->
+                <aside class="filter-sidebar" id="filter-sidebar">
+                    <div class="filter-sidebar-header">
+                        <h4>Filtreler</h4>
+                        <button id="clear-filters-btn" class="clear-filters-btn">Temizle</button>
+                    </div>
+
+                    <!-- Fiyat Filtresi -->
+                    <div class="filter-group">
+                        <h5>Fiyat Aralığı</h5>
+                        <div class="price-range-inputs">
+                            <span id="price-min-val">0 TL</span>
+                            <span id="price-max-val">25,000 TL</span>
+                        </div>
+                        <input type="range" id="price-range-slider" min="0" max="25000" step="100" value="25000" class="range-slider">
+                    </div>
+
+                    <!-- Materyal Filtresi -->
+                    <div class="filter-group">
+                        <h5>Materyal</h5>
+                        <div class="filter-checkbox-list" id="material-filter-list">
+                            <!-- JS ile dinamik doldurulacak -->
+                        </div>
+                    </div>
+
+                    <!-- Renk Filtresi -->
+                    <div class="filter-group">
+                        <h5>Renk Grupları</h5>
+                        <div class="color-filter-grid" id="color-filter-grid">
+                            <!-- JS ile dinamik doldurulacak -->
+                        </div>
+                    </div>
+
+                    <!-- Puan Filtresi -->
+                    <div class="filter-group">
+                        <h5>Kullanıcı Puanı</h5>
+                        <div class="filter-checkbox-list">
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" name="rating-filter" value="4.8">
+                                <span>4.8 ve üzeri (★)</span>
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" name="rating-filter" value="4.5">
+                                <span>4.5 ve üzeri (★)</span>
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" name="rating-filter" value="4.0">
+                                <span>4.0 ve üzeri (★)</span>
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Ürün Listeleme Alanı -->
+                <div class="products-grid-container">
+                    <div class="products-grid" id="category-products-grid">
+                        <!-- JS ile dinamik doldurulacak -->
+                    </div>
+                    <div class="no-products-msg" id="no-products-msg">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                        <p>Seçtiğiniz filtrelere uygun çanta bulunamadı. Filtreleri temizlemeyi deneyin.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SEPET DRAWERS (Slide-out) -->
+    <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer-header">
+            <h3>Sepetim</h3>
+            <button id="cart-drawer-close" aria-label="Kapat">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+
+        <div class="cart-drawer-items" id="cart-items-container">
+            <!-- JS ile dinamik doldurulacak -->
+        </div>
+
+        <div class="cart-drawer-footer" id="cart-footer">
+            <div class="cart-summary-row">
+                <span>Ara Toplam:</span>
+                <span id="cart-subtotal">0 TL</span>
+            </div>
+            <div class="cart-summary-row">
+                <span>Kargo:</span>
+                <span id="cart-shipping" class="success-text">Ücretsiz</span>
+            </div>
+            <hr>
+            <div class="cart-summary-row total-row">
+                <span>Genel Toplam:</span>
+                <span id="cart-total">0 TL</span>
+            </div>
+            <button class="btn-apple-action" id="checkout-btn">Ödemeye Geç</button>
+        </div>
+    </div>
+
+    <!-- ÖDEME SAYFASI OVERLAY -->
+    <div class="checkout-overlay" id="checkout-overlay">
+        <div class="checkout-page">
+            <button class="checkout-back-btn" id="checkout-back-btn" aria-label="Sepete Dön">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                Sepete Dön
+            </button>
+            <div class="checkout-content">
+                <!-- Sol: Ödeme Formu -->
+                <div class="checkout-form-col">
+                    <div class="checkout-header">
+                        <div class="checkout-logo">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 8V6a4 4 0 0 1 8 0v2" stroke-linecap="round"></path><rect x="4" y="8" width="16" height="12" rx="3"></rect><path d="M9 16v-3.5l3 2.5 3-2.5V16" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                            <span>MIO</span>
+                        </div>
+                        <h1 class="checkout-title">Güvenli Ödeme</h1>
+                        <p class="checkout-subtitle">Kart bilgileriniz 256-bit SSL şifrelemesiyle korunmaktadır.</p>
+                    </div>
+                    <!-- Kart Önizleme -->
+                    <div class="card-preview">
+                        <div class="card-preview-inner" id="card-preview-inner">
+                            <div class="card-face card-front">
+                                <div class="card-chip">
+                                    <svg width="32" height="26" viewBox="0 0 32 26" fill="none"><rect x="0" y="0" width="32" height="26" rx="4" fill="#d4a843" opacity="0.85"/><line x1="0" y1="9" x2="32" y2="9" stroke="#b8912e" stroke-width="1.5"/><line x1="0" y1="17" x2="32" y2="17" stroke="#b8912e" stroke-width="1.5"/><line x1="11" y1="0" x2="11" y2="26" stroke="#b8912e" stroke-width="1.5"/><line x1="21" y1="0" x2="21" y2="26" stroke="#b8912e" stroke-width="1.5"/></svg>
+                                </div>
+                                <div class="card-network">
+                                    <svg width="38" height="24" viewBox="0 0 38 24" fill="none"><circle cx="15" cy="12" r="11" fill="#eb001b" opacity="0.9"/><circle cx="23" cy="12" r="11" fill="#f79e1b" opacity="0.9"/><path d="M19 5.5a11 11 0 0 1 0 13 11 11 0 0 1 0-13z" fill="#ff5f00" opacity="0.9"/></svg>
+                                </div>
+                                <div class="card-number-display" id="card-number-display">•••• •••• •••• ••••</div>
+                                <div class="card-bottom-row">
+                                    <div>
+                                        <div class="card-label-small">Kart Sahibi</div>
+                                        <div class="card-holder-display" id="card-holder-display">AD SOYAD</div>
+                                    </div>
+                                    <div>
+                                        <div class="card-label-small">Son Kullanma</div>
+                                        <div class="card-expiry-display" id="card-expiry-display">AA/YY</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-face card-back">
+                                <div class="card-stripe"></div>
+                                <div class="card-cvv-row">
+                                    <div class="card-cvv-label">CVV</div>
+                                    <div class="card-cvv-box" id="card-cvv-display">•••</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Form -->
+                    <form class="payment-form" id="payment-form" novalidate>
+                        <div class="form-group">
+                            <label for="card-number-input">Kart Numarası</label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                                <input type="text" id="card-number-input" placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-holder-input">Kart Üzerindeki İsim</label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                <input type="text" id="card-holder-input" placeholder="Ad Soyad">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="card-expiry-input">Son Kullanma Tarihi</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                    <input type="text" id="card-expiry-input" placeholder="AA/YY" maxlength="5" inputmode="numeric">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="card-cvv-input">CVV / CVC</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                    <input type="text" id="card-cvv-input" placeholder="•••" maxlength="4" inputmode="numeric">
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="pay-btn" id="pay-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            <span id="pay-btn-text">Ödemeyi Tamamla</span>
+                        </button>
+                        <div class="payment-secure-row">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            256-bit SSL ile güvenli ödeme
+                        </div>
+                    </form>
+                </div>
+                <!-- Sağ: Sipariş Özeti -->
+                <div class="checkout-summary-col">
+                    <div class="checkout-summary-card">
+                        <h3 class="summary-title">Sipariş Özeti</h3>
+                        <div class="summary-items" id="checkout-summary-items"></div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row">
+                            <span>Ara Toplam</span>
+                            <span id="checkout-subtotal">0 TL</span>
+                        </div>
+                        <div class="summary-row" id="checkout-discount-row" style="display: none; color: #ff3b30; font-weight: 500;">
+                            <span>İndirim (Kupon)</span>
+                            <span id="checkout-discount">-0 TL</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Kargo</span>
+                            <span class="success-text">Ücretsiz</span>
+                        </div>
+                        <div class="summary-row summary-total-row">
+                            <span>Genel Toplam</span>
+                            <span id="checkout-total">0 TL</span>
+                        </div>
+                        <div class="summary-divider" style="margin: 15px 0;"></div>
+                        <!-- Kupon Kodu Bölümü -->
+                        <div class="coupon-section" style="margin-top: 15px;">
+                            <label class="form-label" style="font-size: 12px; margin-bottom: 6px; color: #1d1d1f; font-weight: 500; display: block; text-align: left;">İndirim Kuponu</label>
+                            <div style="display: flex; gap: 8px; width: 100%;">
+                                <input type="text" id="checkout-coupon-input" class="form-input" placeholder="Örn: MIO200" style="margin: 0; padding: 10px; font-size: 13px; text-transform: uppercase; border: 1px solid rgba(0,0,0,0.15); border-radius: 10px; flex-grow: 1;">
+                                <button type="button" id="checkout-coupon-apply" class="action-btn" style="padding: 10px 16px; border-radius: 10px; font-size: 13px; white-space: nowrap; height: auto; background: #000; color: #fff; border: none; cursor: pointer;">Uygula</button>
+                            </div>
+                            <div id="checkout-coupon-msg" style="font-size: 12px; margin-top: 6px; font-weight: 500; display: none; text-align: left;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Başarılı Ödeme Ekranı -->
+        <div class="payment-success-screen" id="payment-success-screen">
+            <div class="success-icon-wrap">
+                <svg class="success-checkmark" width="90" height="90" viewBox="0 0 90 90">
+                    <circle cx="45" cy="45" r="42" fill="none" stroke="#34c759" stroke-width="4" class="success-circle"/>
+                    <polyline points="27,47 40,60 63,32" fill="none" stroke="#34c759" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="success-check"/>
+                </svg>
+            </div>
+            <h2>Ödeme Başarılı! 🎉</h2>
+            <p>Siparişiniz alındı. Kargo bilgileri kayıtlı e-posta adresinize gönderilecektir.</p>
+            <button class="success-home-btn" id="success-home-btn">Alışverişe Devam Et</button>
+        </div>
+    </div>
+
+    <!-- TASARIMCI İLE GÖRÜŞÜN OVERLAY -->
+    <div class="designer-consult-overlay" id="designer-consult-overlay">
+        <div class="designer-consult-page">
+            <button class="designer-consult-close" id="designer-consult-close" aria-label="Kapat">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+
+            <div class="designer-consult-header">
+                <h2>Tasarım Ekibimizle Görüşün</h2>
+                <p>Çantalarımızın mimarları ile doğrudan iletişim kurarak özel malzemeler, renkler ve detaylar hakkında konuşun.</p>
+            </div>
+
+            <!-- Tasarımcı Kartları Listesi -->
+            <div class="designers-grid" id="designers-grid">
+                <!-- Tasarımcı 1 -->
+                <div class="designer-card" data-designer="1">
+                    <div class="designer-avatar-wrap">
+                        <div class="designer-avatar">DS</div>
+                        <span class="status-dot online" id="status-dot-1"></span>
+                    </div>
+                    <div class="designer-info">
+                        <h3>Derin Soydan</h3>
+                        <p class="designer-role">Premium Deri & Lüks Çantalar</p>
+                        <div class="designer-status-label" id="status-label-1">Çevrim içi</div>
+                    </div>
+                    <div class="designer-bio-details">
+                        <div class="bio-section">
+                            <h4>Deneyim & Eğitim</h4>
+                            <p><strong>Eğitim:</strong> Milano Domus Academy (Lüks Tasarım)</p>
+                            <p><strong>Deneyim:</strong> 12 Yıl</p>
+                            <p><strong>Stüdyo:</strong> Nişantaşı Atölyesi</p>
+                        </div>
+                        <div class="bio-section">
+                            <h4>Hakkında</h4>
+                            <p>Deri işçiliğinde usta olan Derin, sürdürülebilir lüks çanta tasarımları ve özel tasarım siparişleri konusunda ekibimize liderlik etmektedir.</p>
+                        </div>
+                    </div>
+                    <button class="btn-designer-connect" data-designer-id="1">İletişime Geç</button>
+                </div>
+
+                <!-- Tasarımcı 2 -->
+                <div class="designer-card" data-designer="2">
+                    <div class="designer-avatar-wrap">
+                        <div class="designer-avatar bg-amber">AY</div>
+                        <span class="status-dot online" id="status-dot-2"></span>
+                    </div>
+                    <div class="designer-info">
+                        <h3>Arda Yılmaz</h3>
+                        <p class="designer-role">Teknolojik & Sırt Çantaları</p>
+                        <div class="designer-status-label" id="status-label-2">Çevrim içi</div>
+                    </div>
+                    <div class="designer-bio-details">
+                        <div class="bio-section">
+                            <h4>Deneyim & Eğitim</h4>
+                            <p><strong>Eğitim:</strong> İTÜ Endüstriyel Tasarım</p>
+                            <p><strong>Deneyim:</strong> 8 Yıl</p>
+                            <p><strong>Stüdyo:</strong> Maslak Ar-Ge Stüdyosu</p>
+                        </div>
+                        <div class="bio-section">
+                            <h4>Hakkında</h4>
+                            <p>Fonksiyonelliği estetikle birleştiren Arda, darbe korumalı teknolojik sırt çantaları ve akıllı seyahat aksesuarları tasarlamaktadır.</p>
+                        </div>
+                    </div>
+                    <button class="btn-designer-connect" data-designer-id="2">İletişime Geç</button>
+                </div>
+
+                <!-- Tasarımcı 3 -->
+                <div class="designer-card" data-designer="3">
+                    <div class="designer-avatar-wrap">
+                        <div class="designer-avatar bg-purple">SD</div>
+                        <span class="status-dot busy" id="status-dot-3"></span>
+                    </div>
+                    <div class="designer-info">
+                        <h3>Selin Demir</h3>
+                        <p class="designer-role">Plaj & Seyahat Aksesuarları</p>
+                        <div class="designer-status-label" id="status-label-3">Meşgul</div>
+                    </div>
+                    <div class="designer-bio-details">
+                        <div class="bio-section">
+                            <h4>Deneyim & Eğitim</h4>
+                            <p><strong>Eğitim:</strong> Mimar Sinan Güzel Sanatlar Fakültesi</p>
+                            <p><strong>Deneyim:</strong> 6 Yıl</p>
+                            <p><strong>Stüdyo:</strong> Bodrum & İstanbul</p>
+                        </div>
+                        <div class="bio-section">
+                            <h4>Hakkında</h4>
+                            <p>Doğal elyafları modern formlarla birleştiren Selin, yaz koleksiyonları ve hafif plaj aksesuarları tasarımlarını yönetmektedir.</p>
+                        </div>
+                    </div>
+                    <button class="btn-designer-connect" data-designer-id="3">İletişime Geç</button>
+                </div>
+            </div>
+
+            <!-- Canlı Sohbet Paneli (Chatbox) -->
+            <div class="designer-chat-box" id="designer-chat-box">
+                <div class="chat-header">
+                    <div class="chat-designer-details">
+                        <div class="chat-avatar" id="chat-avatar">DS</div>
+                        <div>
+                            <h4 id="chat-designer-name">Derin Soydan</h4>
+                            <div class="chat-status-wrap">
+                                <span class="status-dot online" id="chat-status-dot"></span>
+                                <!-- Durum Ayar Dropdown'u -->
+                                <select class="status-select" id="status-select" aria-label="Durum Değiştir">
+                                    <option value="online">Çevrim içi</option>
+                                    <option value="busy">Meşgul</option>
+                                    <option value="offline">Çevrim dışı</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="close-chat-btn" id="close-chat-btn" aria-label="Sohbeti Kapat">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Mesajlar dinamik olarak buraya gelecek -->
+                </div>
+
+                <div class="chat-footer-input">
+                    <input type="text" id="chat-input-text" placeholder="Mesajınızı yazın..." autocomplete="off">
+                    <button id="chat-send-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ÜRÜN DETAY MODALI (Apple Style overlay) -->
+    <div class="product-modal-overlay" id="product-modal-overlay">
+        <div class="product-modal">
+            <button class="product-modal-close" id="product-modal-close" aria-label="Kapat">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="product-modal-grid">
+                <!-- Sol Taraf: Görsel Galerisi -->
+                <div class="product-modal-gallery">
+                    <div class="main-image-container">
+                        <div id="modal-product-visual" class="css-bag-visual-detail">
+                            <!-- JS ile çizilen çanta -->
+                        </div>
+                    </div>
+                    <!-- Ürün Materyal ve Renk Bilgi Pencereleri (Highlights) -->
+                    <div class="product-spec-highlights">
+                        <div class="spec-highlight-card">
+                            <span class="spec-label">Materyal</span>
+                            <span class="spec-value" id="modal-spec-material">Yükleniyor...</span>
+                        </div>
+                        <div class="spec-highlight-card">
+                            <span class="spec-label">Renk</span>
+                            <span class="spec-value" id="modal-spec-color">Yükleniyor...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Taraf: Ürün Detayları -->
+                <div class="product-modal-info">
+                    <span class="product-tag-category" id="modal-category">Kategori</span>
+                    <h2 class="product-modal-title" id="modal-title">Ürün Başlığı</h2>
+                    
+                    <div class="product-modal-rating-row">
+                        <div class="star-rating">
+                            <span class="stars-gold" id="modal-stars">★★★★★</span>
+                        </div>
+                        <span class="reviews-count-label" id="modal-reviews-count">(0 Değerlendirme)</span>
+                    </div>
+
+                    <div class="product-modal-price" id="modal-price">0 TL</div>
+                    <p class="product-modal-desc" id="modal-desc">Ürün açıklaması yüklenecektir.</p>
+
+                    <!-- Özellikler Accordion -->
+                    <div class="specs-accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header" id="specs-accordion-toggle">
+                                <span>Ürün Özellikleri</span>
+                                <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </button>
+                            <div class="accordion-content" id="specs-accordion-content">
+                                <table class="specs-table">
+                                    <tr><td>Materyal:</td><td id="spec-material">-</td></tr>
+                                    <tr><td>Boyutlar:</td><td id="spec-dimensions">-</td></tr>
+                                    <tr><td>Kapasite:</td><td id="spec-capacity">-</td></tr>
+                                    <tr><td>Renk Grubu:</td><td id="spec-color">-</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sepete Ekleme -->
+                    <div class="modal-cta-row">
+                        <div class="quantity-selector">
+                            <button id="qty-minus">-</button>
+                            <input type="number" id="qty-input" value="1" min="1" max="10" readonly>
+                            <button id="qty-plus">+</button>
+                        </div>
+                        <button class="btn-apple-action" id="modal-add-to-cart-btn">Sepete Ekle</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Benzer Ürünler -->
+            <div class="modal-related-products">
+                <h3 class="related-heading">Sizin İçin Önerilenler</h3>
+                <div class="related-grid" id="modal-related-grid">
+                    <!-- JS ile doldurulacak -->
+                </div>
+            </div>
+
+            <!-- Müşteri Değerlendirmeleri -->
+            <div class="modal-reviews-section">
+                <h3>Müşteri Değerlendirmeleri</h3>
+                <div class="reviews-layout">
+                    <!-- Yorum Listesi -->
+                    <div class="reviews-list-container">
+                        <div class="reviews-average-card">
+                            <h4 id="review-avg-num">4.7</h4>
+                            <div class="stars-gold">★★★★★</div>
+                            <span id="review-total-lbl">0 Değerlendirme</span>
+                        </div>
+                        <div class="reviews-list" id="modal-reviews-list">
+                            <!-- JS ile doldurulacak -->
+                        </div>
+                    </div>
+                    <!-- Yorum Yazma Formu -->
+                    <div class="review-form-container">
+                        <h4>Değerlendirme Yazın</h4>
+                        <form id="add-review-form" class="review-form">
+                            <div class="form-row">
+                                <label for="rev-author">Adınız Soyadınız:</label>
+                                <input type="text" id="rev-author" required placeholder="Örn: Ahmet Y.">
+                            </div>
+                            <div class="form-row">
+                                <label for="rev-rating">Puanınız (1-5):</label>
+                                <select id="rev-rating" required>
+                                    <option value="5">5 Yıldız - Harika</option>
+                                    <option value="4">4 Yıldız - İyi</option>
+                                    <option value="3">3 Yıldız - Ortalama</option>
+                                    <option value="2">2 Yıldız - Zayıf</option>
+                                    <option value="1">1 Yıldız - Kötü</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <label for="rev-text">Yorumunuz:</label>
+                                <textarea id="rev-text" required rows="4" placeholder="Ürün hakkındaki görüşleriniz..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-apple-action" style="background-color:#18181b;">Gönder</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alt Kısım / Apple Style Footer -->
+    <footer class="apple-footer">
+        <div class="footer-container">
+            <div class="footer-col info-col">
+                <p>Mio Bags Store, yüksek kaliteli ve minimalist çanta koleksiyonlarını en üst düzey müşteri deneyimi ile buluşturur.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                    <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Alışveriş</h4>
+                <a href="index.html">Ana Sayfa</a>
+                <a href="shop.html">Online Mağaza</a>
+                <a href="category.html?cat=premium-segment">Lüks Koleksiyonu</a>
+                <a href="category.html?cat=trend-cantalar">Trend Çantalar</a>
+                <a href="category.html?cat=plaj-cantalari">Plaj Serisi</a>
+            </div>
+            <div class="footer-col">
+                <h4>Destek Hizmetleri</h4>
+                <a href="#yardim">Yardım ve SSS</a>
+                <a href="#kargo">Kargo & İade Şartları</a>
+                <a href="#iletisim">Bize Ulaşın</a>
+            </div>
+            <div class="footer-col">
+                <h4>Mio Store Değerleri</h4>
+                <p>Nişantaşı, İstanbul, Türkiye</p>
+                <p>Müşteri Hizmetleri: +90 (212) 555 10 10</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Telif Hakkı &copy; 2026 MIO Store Co. Tüm hakları saklıdır. Gizlilik Politikası | Satış ve İade Politikası | Site Haritası</p>
+        </div>
+    </footer>
+
+    <!-- Kategori Pop-up Modalı -->
+    <div class="category-popup-overlay" id="category-popup-overlay">
+        <div class="category-popup-card">
+            <button class="category-popup-close-btn" id="category-popup-close" aria-label="Kapat">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <h3 class="category-popup-title" id="category-popup-title">Kategori Koleksiyonu</h3>
+            <div class="category-popup-grid" id="category-popup-grid">
+                <!-- JS ile ilgili kategorideki ürün kartları yüklenecek -->
+            </div>
+            <div class="category-popup-footer">
+                <a href="#" class="btn-category-all-link" id="category-popup-all-link">Tümünü Gör (Kategori Sayfasına Git)</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Entegrasyonu (Three.js 3D bag deactivated in favor of flower field video background) -->
+    <!--
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="three-bg.js?v=2.5"></script>
+    -->
+    <!-- jsPDF CDN for Invoice Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js?v=4.9"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+[build]
+  publish = "."
+
+# Netlify Reverse Proxy for API redirection to bypass CORS and host the static files cleanly
+[[redirects]]
+  from = "/api/*"
+  to = "https://mio-store-backend.onrender.com/api/:splat" # Change this to your deployed Render/VPS backend API URL when live
+  status = 200
+  force = true

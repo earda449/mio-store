@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <script>
+        (function() {
+            const theme = localStorage.getItem('mio_theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destek & Yardım | MIO</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --apple-font: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --apple-bg: #f5f5f7;
+            --apple-card: rgba(255, 255, 255, 0.85);
+            --apple-text: #1d1d1f;
+            --apple-muted: #86868b;
+            --apple-blue: #0071e3;
+            --border-color: rgba(0, 0, 0, 0.08);
+        }
+
+        [data-theme="dark"] {
+            --apple-bg: #09090c;
+            --apple-card: rgba(22, 22, 28, 0.7);
+            --apple-text: #f5f5f7;
+            --apple-muted: #98989d;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        [data-theme="sunset"] {
+            --apple-bg: #fdf5f2;
+            --apple-card: rgba(255, 252, 250, 0.85);
+            --apple-text: #4e2e2b;
+            --apple-muted: #a87c75;
+            --apple-blue: #e05300;
+            --border-color: rgba(224, 83, 0, 0.12);
+        }
+
+        [data-theme="sunset"] body {
+            background: linear-gradient(135deg, #fdf5f2 0%, #fae5d3 100%) !important;
+        }
+
+        [data-theme="sunset"] header {
+            background: rgba(255, 252, 250, 0.8) !important;
+        }
+
+        [data-theme="sunset"] footer {
+            background: rgba(255, 252, 250, 0.5) !important;
+        }
+
+        [data-theme="sunset"] .faq-item {
+            background: rgba(224, 83, 0, 0.02) !important;
+            border-color: rgba(224, 83, 0, 0.06) !important;
+        }
+
+        [data-theme="sunset"] .faq-item p,
+        [data-theme="sunset"] .doc-section {
+            color: #a87c75 !important;
+        }
+
+        [data-theme="dark"] body {
+            background: linear-gradient(135deg, #09090c 0%, #16161c 100%) !important;
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(22, 22, 28, 0.8) !important;
+        }
+
+        [data-theme="dark"] footer {
+            background: rgba(22, 22, 28, 0.5) !important;
+        }
+
+        [data-theme="dark"] .faq-item {
+            background: rgba(255, 255, 255, 0.02) !important;
+            border-color: rgba(255, 255, 255, 0.05) !important;
+        }
+
+        [data-theme="dark"] .faq-item p,
+        [data-theme="dark"] .doc-section {
+            color: #a1a1a6 !important;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--apple-font);
+            background-color: var(--apple-bg);
+            color: var(--apple-text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #f5f5f7 0%, #e8e8ed 100%);
+        }
+
+        /* Ambient Blob backgrounds */
+        .blob-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+        .blob-1 {
+            background: #3b82f6;
+            top: -100px;
+            right: -100px;
+        }
+        .blob-2 {
+            background: #ff2d55;
+            bottom: -150px;
+            left: -100px;
+            animation-delay: -5s;
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, 40px) scale(1.1); }
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 16px 24px;
+        }
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--apple-text);
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+        .back-link {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--apple-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: opacity 0.2s;
+        }
+        .back-link:hover {
+            opacity: 0.8;
+        }
+
+        /* Layout Container */
+        .layout-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            padding: 0 24px;
+            flex-grow: 1;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--apple-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 24px 16px;
+            height: fit-content;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .sidebar-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--apple-muted);
+            letter-spacing: 0.08em;
+            margin-bottom: 16px;
+            padding-left: 12px;
+        }
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: var(--apple-text);
+            font-family: var(--apple-font);
+            font-size: 14px;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            margin-bottom: 6px;
+        }
+        .nav-btn:hover {
+            background: rgba(0, 0, 0, 0.03);
+        }
+        .nav-btn.active {
+            background: var(--apple-blue);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(0, 113, 227, 0.25);
+        }
+
+        /* Content Card */
+        .content-card {
+            background: var(--apple-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            opacity: 0;
+            transform: translateY(15px);
+            animation: fadeIn 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+        }
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Content elements styling */
+        h2 {
+            font-size: 26px;
+            font-weight: 750;
+            margin-bottom: 24px;
+            color: var(--apple-text);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            padding-bottom: 12px;
+        }
+        .faq-item {
+            margin-bottom: 20px;
+            background: rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.03);
+            border-radius: 16px;
+            padding: 20px;
+            transition: transform 0.2s;
+        }
+        .faq-item:hover {
+            transform: translateY(-2px);
+        }
+        .faq-item h3 {
+            font-size: 15px;
+            font-weight: 650;
+            color: var(--apple-text);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .faq-item p {
+            font-size: 13.5px;
+            color: #515154;
+            line-height: 1.6;
+        }
+
+        .doc-section {
+            line-height: 1.7;
+            font-size: 14px;
+            color: #515154;
+        }
+        .doc-section h3 {
+            font-size: 16px;
+            font-weight: 650;
+            color: var(--apple-text);
+            margin: 20px 0 10px 0;
+        }
+        .doc-section p {
+            margin-bottom: 14px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 12px;
+            color: var(--apple-muted);
+            border-top: 1px solid var(--border-color);
+            margin-top: auto;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .layout-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .sidebar {
+                padding: 12px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .sidebar-title {
+                width: 100%;
+                margin-bottom: 8px;
+            }
+            .nav-btn {
+                flex: 1;
+                min-width: 150px;
+                margin-bottom: 0;
+                justify-content: center;
+            }
+            .content-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="blob-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M8 8V6a4 4 0 0 1 8 0v2"></path>
+                    <rect x="4" y="8" width="16" height="12" rx="3"></rect>
+                    <path d="M9 16v-3.5l3 2.5 3-2.5V16"></path>
+                </svg>
+                <span>MIO</span>
+            </a>
+            <a href="index.html" class="back-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                <span>Mağazaya Dön</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="layout-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-title">Destek Menüsü</div>
+            <button class="nav-btn" data-tab="faq" onclick="setTab('faq')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <span>Yardım ve SSS</span>
+            </button>
+            <button class="nav-btn" data-tab="shipping" onclick="setTab('shipping')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                <span>Kargo & İade</span>
+            </button>
+            <button class="nav-btn" data-tab="kvkk" onclick="setTab('kvkk')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <span>KVKK Aydınlatma</span>
+            </button>
+        </aside>
+
+        <!-- Content Area -->
+        <section class="content-card">
+            <!-- 1. FAQ Content -->
+            <div id="content-faq" class="tab-content">
+                <h2>Yardım ve Sıkça Sorulan Sorular</h2>
+                <div class="faq-item">
+                    <h3>💡 Mio çantaları su geçirmez mi?</h3>
+                    <p>Evet, tüm sırt çantası ve teknolojik çanta modellerimiz su geçirmez balistik naylon kumaşlar ve su sızdırmaz fermuarlar ile üretilmektedir.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>💡 Deri çantaların bakımı nasıl yapılmalıdır?</h3>
+                    <p>Premium deri çantalarımız yüksek kaliteli hakiki napa derisinden üretilmiştir. Kimyasal temizleyiciler yerine sadece hafif nemli pamuklu bir bez ile temizlenmesi önerilir.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>💡 Tasarımı kişiselleştirebilir miyim?</h3>
+                    <p>Evet, stüdyomuzdaki 'Tasarımcı ile Görüşün' butonunu kullanarak baş tasarımcımızla doğrudan canlı sohbete geçebilir, sıcak baskı monogram (isim yazma) veya özel detay taleplerinizi iletebilirsiniz.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>💡 Garanti süresi ne kadardır?</h3>
+                    <p>Mio Bags markalı tüm ürünlerimiz üretim hatalarına karşı 2 yıl boyunca resmi garantimiz altındadır.</p>
+                </div>
+            </div>
+
+            <!-- 2. Shipping Content -->
+            <div id="content-shipping" class="tab-content">
+                <h2>Kargo, Teslimat & İade Şartları</h2>
+                <div class="doc-section">
+                    <h3>📦 Kargo teslimatı kaç günde yapılır?</h3>
+                    <p>Siparişleriniz 24 saat içinde özenle hazırlanıp kargoya verilmektedir. İstanbul içi gönderiler 1-2 iş günü, diğer tüm şehirlere ise 2-3 iş günü içerisinde teslim edilir.</p>
+                    
+                    <h3>🔄 İade süresi ve şartları nelerdir?</h3>
+                    <p>Kullanılmamış, etiketleri sökülmemiş ve orijinal ambalajı zarar görmemiş ürünleri teslim aldığınız tarihten itibaren 14 gün içerisinde ücretsiz olarak kargo ile iade edebilirsiniz.</p>
+                    
+                    <h3>🚚 Kargo ücretli mi?</h3>
+                    <p>Mio Bags Store'da tüm siparişlerinizde kargo ve teslimat tamamen ücretsizdir.</p>
+                </div>
+            </div>
+
+            <!-- 3. KVKK Content -->
+            <div id="content-kvkk" class="tab-content">
+                <h2>KVKK Aydınlatma Metni</h2>
+                <div class="doc-section">
+                    <p>Mio Store olarak kişisel verilerinizin güvenliğine önem veriyoruz. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca veri sorumlusu sıfatıyla hareket etmekteyiz.</p>
+                    
+                    <h3>1. Kişisel Verilerin Toplanma Yöntemi</h3>
+                    <p>Kişisel verileriniz, internet sitemiz üzerinden üyelik kaydı oluştururken, alışveriş yaparken, destek ekibiyle iletişime geçerken elektronik ortamda toplanmaktadır.</p>
+                    
+                    <h3>2. Verilerin İşlenme Amaçları</h3>
+                    <p>Toplanan ad, soyad, e-posta, teslimat adresi gibi kişisel verileriniz siparişlerinizin ulaştırılması, üyelik işlemlerinizin yönetilmesi ve müşteri destek taleplerinin yanıtlanması amacıyla işlenmektedir.</p>
+                    
+                    <h3>3. Üçüncü Kişilere Aktarım</h3>
+                    <p>Kişisel verileriniz, kargo teslimat işlemlerinin yürütülebilmesi amacıyla yalnızca ilgili kargo ve lojistik firmalarıyla (MNG Kargo, Yurtiçi Kargo vb.) paylaşılmaktadır. Üçüncü şahıslara ticari amaçlarla asla satılmamaktadır.</p>
+                    
+                    <h3>4. Haklarınız</h3>
+                    <p>KVKK'nın 11. maddesi uyarınca veri sorumlusuna başvurarak verilerinizin silinmesini isteme, işlenip işlenmediğini öğrenme ve düzeltilmesini talep etme haklarına sahipsiniz.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MIO Bags Store. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+        function setTab(tabId) {
+            // Remove active classes
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Add active class to corresponding button & content
+            const activeBtn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
+            const activeContent = document.getElementById(`content-${tabId}`);
+            
+            if (activeBtn && activeContent) {
+                activeBtn.classList.add('active');
+                activeContent.classList.add('active');
+            }
+            
+            // Update URL hash without jumping page
+            history.pushState(null, null, `?tab=${tabId}`);
+        }
+
+        // Initialize based on URL parameters
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const tab = params.get('tab') || 'faq';
+            setTab(tab);
+        });
+    </script>
+</body>
+</html>

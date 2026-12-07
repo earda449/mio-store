@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIO Showroom | 3D İnteraktif Çanta Sergi Salonu</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Design Tokens */
+        :root {
+            --apple-bg: #0b0b0c;          /* Luxury Dark Background */
+            --apple-white: #ffffff;
+            --apple-dark-text: #f5f5f7;
+            --apple-muted-text: #86868b;
+            --apple-blue: #0071e3;
+            --apple-blue-hover: #0077ed;
+            --apple-border: rgba(255, 255, 255, 0.1);
+            --apple-light-border: rgba(255, 255, 255, 0.05);
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--apple-bg);
+            color: var(--apple-dark-text);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* Ambient Liquid Glass Background */
+        .liquid-background {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(160px);
+            opacity: 0.15;
+            animation: float-blob 25s infinite alternate ease-in-out;
+        }
+
+        .blob-1 {
+            width: 700px;
+            height: 700px;
+            background: linear-gradient(135deg, #ec4899, #f97316);
+            top: -10%;
+            left: -10%;
+        }
+
+        .blob-2 {
+            width: 800px;
+            height: 800px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            bottom: -15%;
+            right: -10%;
+            animation-delay: -5s;
+        }
+
+        @keyframes float-blob {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            50% { transform: translate(100px, -80px) scale(1.1) rotate(180deg); }
+            100% { transform: translate(0, 0) scale(1) rotate(360deg); }
+        }
+
+        /* Header */
+        header {
+            border-bottom: 1px solid var(--apple-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background-color: rgba(11, 11, 12, 0.8);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 16px 2rem;
+        }
+
+        .nav-container {
+            max-width: 1250px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+        .btn-back:hover {
+            background: #ffffff;
+            color: #0b0b0c;
+        }
+
+        /* Showroom Hero & 3D Configurator */
+        .showroom-hero {
+            max-width: 1250px;
+            margin: 40px auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-info h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-info p {
+            color: var(--apple-muted-text);
+            font-size: 16px;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        /* 3D Box */
+        .configurator-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--apple-border);
+            border-radius: 28px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .canvas-container {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            background: radial-gradient(circle at center, #1c1c1e 0%, #0b0b0c 100%);
+        }
+
+        .canvas-loader {
+            position: absolute;
+            inset: 0;
+            background: rgba(11, 11, 12, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--apple-muted-text);
+            z-index: 10;
+            transition: opacity 0.5s ease;
+        }
+
+        .configurator-controls {
+            padding: 24px;
+            border-top: 1px solid var(--apple-border);
+        }
+
+        .control-group {
+            margin-bottom: 16px;
+        }
+        .control-group:last-child { margin-bottom: 0; }
+
+        .control-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--apple-muted-text);
+            margin-bottom: 8px;
+        }
+
+        .color-swatches {
+            display: flex;
+            gap: 12px;
+        }
+
+        .swatch {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition-smooth);
+        }
+        .swatch.active {
+            border-color: #ffffff;
+            transform: scale(1.1);
+        }
+
+        /* Exhibition Gallery */
+        .exhibition-section {
+            max-width: 1250px;
+            margin: 80px auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* Exhibition Pedestal Card */
+        .pedestal-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--apple-border);
+            border-radius: 24px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+        }
+        .pedestal-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        /* Pedestal visual display */
+        .pedestal-stand {
+            width: 100%;
+            height: 220px;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        /* Outer glow for active pedestal */
+        .pedestal-stand::after {
+            content: '';
+            position: absolute;
+            bottom: 20px;
+            width: 140px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+        }
+
+        .pedestal-img {
+            max-width: 160px;
+            max-height: 160px;
+            object-fit: contain;
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.6));
+            transition: var(--transition-smooth);
+            z-index: 1;
+        }
+        .pedestal-card:hover .pedestal-img {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .pedestal-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .pedestal-category {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--apple-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+        }
+
+        .pedestal-desc {
+            font-size: 13px;
+            color: var(--apple-muted-text);
+            line-height: 1.45;
+            margin-bottom: 16px;
+            min-height: 56px;
+        }
+
+        .pedestal-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        /* Exhibition Pedestal Card Expansion */
+        .pedestal-card {
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.4s ease, background 0.4s ease;
+        }
+
+        .pedestal-card.expanded {
+            text-align: left;
+            align-items: flex-start;
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .pedestal-card.expanded .pedestal-stand {
+            width: 100%;
+        }
+
+        /* Details container */
+        .pedestal-details {
+            display: none;
+            width: 100%;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            animation: chat-fade-in 0.4s ease forwards;
+        }
+
+        .pedestal-card.expanded .pedestal-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .specs-column h4, .colors-column h4 {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--apple-muted-text);
+            margin-bottom: 8px;
+        }
+
+        .specs-list {
+            list-style: none;
+        }
+
+        .specs-list li {
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #e4e4e7;
+        }
+
+        .specs-list li strong {
+            color: #a1a1aa;
+            font-weight: 500;
+        }
+
+        .color-dots-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 6px;
+        }
+
+        .color-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition-smooth);
+        }
+
+        .color-dot.active {
+            border-color: #ffffff;
+            transform: scale(1.15);
+        }
+
+        .color-dot:hover {
+            transform: scale(1.1);
+        }
+
+        .expand-tip {
+            font-size: 11px;
+            color: var(--apple-muted-text);
+            margin-top: 12px;
+            transition: color 0.3s;
+        }
+
+        .pedestal-card:hover .expand-tip {
+            color: var(--apple-blue);
+        }
+
+        @media (max-width: 900px) {
+            .showroom-hero { grid-template-columns: 1fr; }
+            .hero-info { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="liquid-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 8V6a4 4 0 0 1 8 0v2" stroke-linecap="round"></path><rect x="4" y="8" width="16" height="12" rx="3"></rect><path d="M9 16v-3.5l3 2.5 3-2.5V16" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                MIO Showroom
+            </a>
+            <a href="shop.html" class="btn-back">← Mağazaya Dön</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 3D Configurator Studio -->
+        <section class="showroom-hero">
+            <div class="hero-info">
+                <h1>3D İnteraktif Çanta Stüdyosu</h1>
+                <p>Yeni modelimiz üzerinde istediğiniz renk kombinasyonunu belirleyerek 3D ortamda canlı olarak izleyin. Tasarımın sınırlarını kendiniz çizin.</p>
+                <div class="configurator-card">
+                    <div class="canvas-container" id="canvas-container">
+                        <div class="canvas-loader" id="canvas-loader">3D Çanta Yükleniyor...</div>
+                    </div>
+                    <div class="configurator-controls">
+                        <div class="control-group">
+                            <div class="control-label">Gövde Deri Rengi</div>
+                            <div class="color-swatches" id="leather-swatches">
+                                <div class="swatch active" style="background-color: #1d1d1f;" data-color="#1d1d1f" title="Klasik Siyah"></div>
+                                <div class="swatch" style="background-color: #8c5b30;" data-color="#8c5b30" title="Taba Kahve"></div>
+                                <div class="swatch" style="background-color: #1c3d5a;" data-color="#1c3d5a" title="Okyanus Mavi"></div>
+                                <div class="swatch" style="background-color: #2f5233;" data-color="#2f5233" title="Orman Yeşili"></div>
+                                <div class="swatch" style="background-color: #ffffff;" data-color="#ffffff" title="İnci Beyazı"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-info" style="align-self: start; margin-top: 50px;">
+                <div class="pedestal-card" style="background: rgba(255,255,255,0.03); width: 100%;">
+                    <div class="pedestal-category">MIO Lab</div>
+                    <h3>Kişiselleştirilebilir 3D Çanta Modeli</h3>
+                    <p class="pedestal-desc" style="min-height: auto; margin-bottom: 20px;">
+                        Kendi stilinizi yansıtın. Üstün kaliteli Three.js 3D işleme teknolojimiz ile modelin her detayını inceleyin. Sol taraftaki renk paletlerini kullanarak modeli boyayabilirsiniz.
+                    </p>
+                    <div class="summary-divider" style="height: 1px; background: rgba(255,255,255,0.1); margin: 16px 0; width: 100%;"></div>
+                    <p style="color: var(--apple-muted-text); font-size: 13px;">Gövde Malzemesi: İtalyan Napa Derisi</p>
+                    <p style="color: var(--apple-muted-text); font-size: 13px; margin-top: 4px;">Dikişler: Mumlu Keten İplik</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registered Bags Gallery -->
+        <section class="exhibition-section">
+            <h2 class="section-title">Showroom Sergi Koleksiyonu</h2>
+            <div class="gallery-grid" id="showroom-gallery">
+                <!-- JS ile dinamik olarak doldurulacak -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <script>
+        // --- 1. Registered Bags Data ---
+        // Listing the 17 bags with real photos that are registered in script.js
+        // --- 1. Registered Bags Data ---
+        // Listing the 17 bags with real photos that are registered in script.js
+        const showroomBags = [
+            {
+                id: "PRM-001",
+                name: "Aurelia Premium El Çantası",
+                category: "Premium Segment",
+                desc: "Milano stüdyolarımızda hakiki İtalyan Napa derisinden üretilmiş lüks seri.",
+                price: "4.500 TL",
+                img: "images/products/premium-segment/bag-1.png",
+                specs: { "Malzeme": "Hakiki Napa Derisi", "Boyut": "32x22x12 cm", "Astar": "Lüks Askılı Süet" },
+                colors: [ { name: "Siyah", hex: "#1d1d1f" }, { name: "Taba", hex: "#8c5b30" }, { name: "Kırmızı", hex: "#a62626" } ]
+            },
+            {
+                id: "PRM-002",
+                name: "Diana Vintage Omuz Çantası",
+                category: "Premium Segment",
+                desc: "Özel taba rengi ve eskitilmiş pirinç tokalarıyla asil bir duruş.",
+                price: "4.850 TL",
+                img: "images/products/premium-segment/bag-2.png",
+                specs: { "Malzeme": "Eskitme El Yapımı Deri", "Boyut": "30x20x10 cm", "Astar": "Pamuklu Kanvas" },
+                colors: [ { name: "Taba", hex: "#8c5b30" }, { name: "Kahverengi", hex: "#5c3d24" }, { name: "Siyah", hex: "#1d1d1f" } ]
+            },
+            {
+                id: "PRM-003",
+                name: "Siena Nubuk Günlük Çanta",
+                category: "Premium Segment",
+                desc: "Yumuşak nubuk dokusu ve geniş iç hacmiyle günlük şıklığın anahtarı.",
+                price: "4.200 TL",
+                img: "images/products/premium-segment/bag-3.png",
+                specs: { "Malzeme": "Premium Nubuk Deri", "Boyut": "35x26x14 cm", "Astar": "Kadife Korumalı" },
+                colors: [ { name: "Gri", hex: "#7a7a7a" }, { name: "Haki", hex: "#4b5320" }, { name: "Taba", hex: "#8c5b30" } ]
+            },
+            {
+                id: "TEK-001",
+                name: "TechPack Pro Laptop Sırt Çantası",
+                category: "Bilgisayar Çantaları",
+                desc: "Darbe emici süngerler, 16\" laptop bölmesi ve suya dayanıklı kumaş.",
+                price: "2.450 TL",
+                img: "images/products/bilgisayar-cantalari/bag-1.png",
+                specs: { "Malzeme": "Su Geçirmez Cordura", "Boyut": "42x30x15 cm", "Özellik": "16\" Koruyucu Göz" },
+                colors: [ { name: "Siyah", hex: "#1d1d1f" }, { name: "Karbon Gri", hex: "#3a3a3a" }, { name: "Lacivert", hex: "#1c3d5a" } ]
+            },
+            {
+                id: "TEK-002",
+                name: "Nomad USB Şarjlı Evrak Çantası",
+                category: "Bilgisayar Çantaları",
+                desc: "Harici USB çıkış portu, düzenleyici gözler ve korumalı iç astar.",
+                price: "2.600 TL",
+                img: "images/products/bilgisayar-cantalari/bag-8.png",
+                specs: { "Malzeme": "Balistik Naylon & Deri", "Boyut": "40x29x12 cm", "Özellik": "Entegre USB Çıkışı" },
+                colors: [ { name: "Koyu Gri", hex: "#2f2f2f" }, { name: "Siyah", hex: "#1d1d1f" } ]
+            },
+            {
+                id: "OFS-001",
+                name: "Milano Deri Evrak Çantası",
+                category: "Ofis Çantaları",
+                desc: "Hakiki dana derisi, metal kilit mekanizması ve şık bölmeler.",
+                price: "3.200 TL",
+                img: "images/products/ofis-cantalari/bag-1.png",
+                specs: { "Malzeme": "Hakiki Dana Derisi", "Boyut": "40x28x10 cm", "Kilit": "Pirinç Anahtarlı Kilit" },
+                colors: [ { name: "Siyah", hex: "#1d1d1f" }, { name: "Taba", hex: "#8c5b30" }, { name: "Bordo", hex: "#521e1e" } ]
+            },
+            {
+                id: "OFS-002",
+                name: "Classic Taba Postacı Çantası",
+                category: "Ofis Çantaları",
+                desc: "Retro evrak çantası tasarımı, ayarlanabilir omuz askısı.",
+                price: "2.950 TL",
+                img: "images/products/ofis-cantalari/bag-2.png",
+                specs: { "Malzeme": "Taba Eskitme Deri", "Boyut": "38x27x11 cm", "Askı": "Pedli Ayarlanabilir" },
+                colors: [ { name: "Taba", hex: "#8c5b30" }, { name: "Siyah", hex: "#1d1d1f" } ]
+            },
+            {
+                id: "OFS-003",
+                name: "Venezia Süet Askılı Çanta",
+                category: "Ofis Çantaları",
+                desc: "Süet deri, hafif yapı ve modern laptop/tablet taşıma bölmesi.",
+                price: "3.100 TL",
+                img: "images/products/ofis-cantalari/bag-9.png",
+                specs: { "Malzeme": "Premium Doğal Süet", "Boyut": "36x26x8 cm", "Bölme": "Tablet & Kalem Cepleri" },
+                colors: [ { name: "Haki", hex: "#4b5320" }, { name: "Krem", hex: "#e5dcd3" }, { name: "Taba", hex: "#8c5b30" } ]
+            },
+            {
+                id: "OFS-004",
+                name: "Cosenza Hakiki Deri El Portföyü",
+                category: "Ofis Çantaları",
+                desc: "İnce minimal tasarım, kartlık ve telefon gözleri.",
+                price: "1.850 TL",
+                img: "images/products/ofis-cantalari/bag-10.png",
+                specs: { "Malzeme": "Yumuşak Kuzu Derisi", "Boyut": "28x18x3 cm", "Kapasite": "Tablet & Telefon" },
+                colors: [ { name: "Siyah", hex: "#1d1d1f" }, { name: "Taba", hex: "#8c5b30" } ]
+            },
+            {
+                id: "TRN-001",
+                name: "Stella Zincir Askılı Omuz Çantası",
+                category: "Trend Çantalar",
+                desc: "Altın sarısı metal zincir, kapitone dikişler ve trend tasarım.",
+                price: "1.950 TL",
+                img: "images/products/trend-cantalar/bag-1.png",
+                specs: { "Malzeme": "Kapitone Rugan Deri", "Boyut": "24x14x6 cm", "Askı": "Altın Kaplama Zincir" },
+                colors: [ { name: "Siyah", hex: "#1d1d1f" }, { name: "Beyaz", hex: "#ffffff" }, { name: "Kırmızı", hex: "#a62626" } ]
+            },
+            {
+                id: "TRN-002",
+                name: "Luna Hilal Baget Çanta",
+                category: "Trend Çantalar",
+                desc: "Minimalist kıvrımlar, şık askı ve omuzda rahat taşıma ergonomisi.",
+                price: "1.650 TL",
+                img: "images/products/trend-cantalar/bag-2.png",
+                specs: { "Malzeme": "Pürüzsüz Suni Deri", "Boyut": "26x16x5 cm", "Form": "Yarım Ay (Hilal)" },
+                colors: [ { name: "Krem", hex: "#e5dcd3" }, { name: "Siyah", hex: "#1d1d1f" }, { name: "Lila", hex: "#d8b4fe" } ]
+            },
+            {
+                id: "TRN-003",
+                name: "Nostalgia Hakiki Deri Taba Çanta",
+                category: "Trend Çantalar",
+                desc: "Kapaklı retro tasarım, özel dikişler ve eşsiz taba tonu.",
+                price: "2.100 TL",
+                img: "images/products/trend-cantalar/bag-3.png",
+                specs: { "Malzeme": "Premium Dana Derisi", "Boyut": "22x18x8 cm", "Tasarım": "Vintage Metal Toka" },
+                colors: [ { name: "Taba", hex: "#8c5b30" }, { name: "Siyah", hex: "#1d1d1f" } ]
+            },
+            {
+                id: "TRN-004",
+                name: "Aura Büzgülü Kova Çantası",
+                category: "Trend Çantalar",
+                desc: "Büzgülü kilit yapısı, yumuşak form ve geniş iç hacim.",
+                price: "1.750 TL",
+                img: "images/products/trend-cantalar/bag-4.png",
+                specs: { "Malzeme": "Yumuşak Büzgülü Deri", "Boyut": "28x22x16 cm", "Kilit": "Mıknatıslı Büzgü" },
+                colors: [ { name: "Krem", hex: "#e5dcd3" }, { name: "Haki", hex: "#4b5320" }, { name: "Siyah", hex: "#1d1d1f" } ]
+            },
+            {
+                id: "PLJ-001",
+                name: "Vela Hasır Örgü Plaj Çantası",
+                category: "Plaj Çantaları",
+                desc: "Doğal hasır, keten taşıma kulpları ve su geçirmez iç astar.",
+                price: "1.150 TL",
+                img: "images/products/plaj-cantalari/bag-1.png",
+                specs: { "Malzeme": "Doğal Örgü Hasır", "Boyut": "46x32x18 cm", "Astar": "Su Geçirmez Islak Bölme" },
+                colors: [ { name: "Bej", hex: "#d2b48c" }, { name: "Mavi Şerit", hex: "#1c3d5a" } ]
+            },
+            {
+                id: "PLJ-002",
+                name: "Ibiza Büyük Boy Bez Çanta",
+                category: "Plaj Çantaları",
+                desc: "Kanvas kumaş, havlu ve plaj eşyaları için ultra geniş hacim.",
+                price: "950 TL",
+                img: "images/products/plaj-cantalari/bag-2.png",
+                specs: { "Malzeme": "Kalın Pamuklu Kanvas", "Boyut": "50x38x22 cm", "Hacim": "Ultra Geniş 40L" },
+                colors: [ { name: "Krem-Mavi", hex: "#e5dcd3" }, { name: "Krem-Kırmızı", hex: "#a62626" } ]
+            },
+            {
+                id: "OKL-001",
+                name: "Classic Canvas Okul Sırt Çantası",
+                category: "Okul Çantaları",
+                desc: "Dayanıklı kanvas kumaş, matara cepleri ve kitap bölmeleri.",
+                price: "1.350 TL",
+                img: "images/products/okul-cantalari/bag-1.png",
+                specs: { "Malzeme": "Dirençli Kanvas", "Boyut": "40x28x16 cm", "Konfor": "Destekli Omuz Askıları" },
+                colors: [ { name: "Haki", hex: "#4b5320" }, { name: "Siyah", hex: "#1d1d1f" }, { name: "Bordo", hex: "#521e1e" } ]
+            },
+            {
+                id: "OKL-002",
+                name: "CityPack Su Geçirmez Okul Çantası",
+                category: "Okul Çantaları",
+                desc: "Su geçirmez imperteks kumaş, konforlu sırt süngerleri.",
+                price: "1.450 TL",
+                img: "images/products/okul-cantalari/bag-2.png",
+                specs: { "Malzeme": "Su Geçirmez Polyester", "Boyut": "41x30x18 cm", "Özellik": "Ortopedik Sırt Paneli" },
+                colors: [ { name: "Mavi", hex: "#1c3d5a" }, { name: "Siyah", hex: "#1d1d1f" }, { name: "Kırmızı", hex: "#a62626" } ]
+            }
+        ];
+
+        // --- 2. Render Gallery ---
+        const gallery = document.getElementById('showroom-gallery');
+        showroomBags.forEach(bag => {
+            const card = document.createElement('div');
+            card.className = 'pedestal-card';
+            
+            // Build specs HTML
+            let specsHTML = '';
+            for (const [key, val] of Object.entries(bag.specs)) {
+                specsHTML += `<li><strong>${key}:</strong> ${val}</li>`;
+            }
+            
+            // Build colors HTML
+            let colorsHTML = '';
+            bag.colors.forEach((col, idx) => {
+                colorsHTML += `<div class="color-dot ${idx === 0 ? 'active' : ''}" style="background-color: ${col.hex};" data-color-name="${col.name}" data-color-hex="${col.hex}" title="${col.name}"></div>`;
+            });
+
+            card.innerHTML = `
+                <div class="pedestal-stand">
+                    <img src="${bag.img}" alt="${bag.name}" class="pedestal-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><rect width=%22100%22 height=%22100%22 fill=%22%23333%22/><text x=%2250%%22 y=%2250%%22 fill=%22%23777%22 font-family=%22sans-serif%22 font-size=%2210%22 text-anchor=%22middle%22 dy=%22.3em%22>Görsel Yok</text></svg>'">
+                </div>
+                <div class="pedestal-category">${bag.category}</div>
+                <h3>${bag.name}</h3>
+                <p class="pedestal-desc">${bag.desc}</p>
+                <div class="pedestal-price">${bag.price}</div>
+                
+                <!-- Expanded details panel -->
+                <div class="pedestal-details">
+                    <div class="specs-column">
+                        <h4>Ürün Özellikleri</h4>
+                        <ul class="specs-list">
+                            ${specsHTML}
+                        </ul>
+                    </div>
+                    <div class="colors-column">
+                        <h4>Renk Seçenekleri</h4>
+                        <div class="color-dots-row">
+                            ${colorsHTML}
+                        </div>
+                        <div class="selected-color-label" style="font-size: 12px; margin-top: 8px; color: var(--apple-muted-text);">Renk: ${bag.colors[0].name}</div>
+                    </div>
+                </div>
+                <div class="expand-tip">Detayları Gör / Seçenekleri İncele</div>
+            `;
+            
+            // Toggle expansion on click
+            card.addEventListener('click', (e) => {
+                // If user clicked inside the interactive color elements, don't collapse card
+                if (e.target.closest('.color-dot') || e.target.closest('.color-dots-row')) {
+                    return;
+                }
+                
+                // Toggle active state
+                const isExpanded = card.classList.contains('expanded');
+                
+                // Close other expanded cards first
+                document.querySelectorAll('.pedestal-card').forEach(c => {
+                    c.classList.remove('expanded');
+                    const tip = c.querySelector('.expand-tip');
+                    if (tip) tip.textContent = "Detayları Gör / Seçenekleri İncele";
+                });
+                
+                if (!isExpanded) {
+                    card.classList.add('expanded');
+                    const tip = card.querySelector('.expand-tip');
+                    if (tip) tip.textContent = "Kapatmak için Tıkla";
+                    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            });
+
+            // Interactive Color Dots handling
+            card.querySelectorAll('.color-dot').forEach(dot => {
+                dot.addEventListener('click', (e) => {
+                    e.stopPropagation(); // Avoid triggering card toggle
+                    
+                    // Activate this dot
+                    card.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+                    dot.classList.add('active');
+                    
+                    // Update color text label
+                    const colorName = dot.getAttribute('data-color-name');
+                    const colorHex = dot.getAttribute('data-color-hex');
+                    card.querySelector('.selected-color-label').textContent = `Renk: ${colorName}`;
+                    
+                    // Visually tint/update the background glow of the pedestal-stand to match this color
+                    const stand = card.querySelector('.pedestal-stand');
+                    if (stand) {
+                        stand.style.background = `radial-gradient(circle at center, ${colorHex}35 0%, transparent 70%)`;
+                    }
+                });
+            });
+
+            gallery.appendChild(card);
+        });
+
+        // --- 3. Three.js 3D Studio Configurator Setup ---
+        const container = document.getElementById('canvas-container');
+        const loaderEl = document.getElementById('canvas-loader');
+
+        // Scene, Camera, Renderer
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0b0b0c, 0.015);
+
+        const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+        camera.position.set(0, 2, 6);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        container.appendChild(renderer.domElement);
+
+        // Orbit Controls
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.maxPolarAngle = Math.PI / 2 + 0.1; // Don't go completely under floor
+        controls.minDistance = 3;
+        controls.maxDistance = 10;
+
+        // Ambient Light
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+
+        // Main Studio Directional Lights
+        const mainLight = new THREE.DirectionalLight(0xffffff, 1.2);
+        mainLight.position.set(5, 8, 5);
+        mainLight.castShadow = true;
+        mainLight.shadow.mapSize.width = 2048;
+        mainLight.shadow.mapSize.height = 2048;
+        mainLight.shadow.bias = -0.0001;
+        scene.add(mainLight);
+
+        const fillLight = new THREE.DirectionalLight(0x00c7ff, 0.4); // Cool rim light
+        fillLight.position.set(-6, 4, -4);
+        scene.add(fillLight);
+
+        const warmLight = new THREE.DirectionalLight(0xff9500, 0.3); // Warm bounce light
+        warmLight.position.set(0, -3, 4);
+        scene.add(warmLight);
+
+        // Load 3D Bag GLB Model
+        const loader = new THREE.GLTFLoader();
+        let bagModel = null;
+        let originalMaterials = [];
+
+        loader.load(
+            'bag-model.glb',
+            (gltf) => {
+                bagModel = gltf.scene;
+
+                // Center & Scale Model
+                const box = new THREE.Box3().setFromObject(bagModel);
+                const size = box.getSize(new THREE.Vector3());
+                const center = box.getCenter(new THREE.Vector3());
+
+                bagModel.position.x += (bagModel.position.x - center.x);
+                bagModel.position.y += (bagModel.position.y - center.y); // Center exactly at Y=0
+                bagModel.position.z += (bagModel.position.z - center.z);
+
+                // Auto scale to fit pedestal cleanly
+                const maxDim = Math.max(size.x, size.y, size.z);
+                const scale = 2.4 / maxDim;
+                bagModel.scale.set(scale, scale, scale);
+
+                // Enable shadow on all meshes and collect materials
+                bagModel.traverse((node) => {
+                    if (node.isMesh) {
+                        node.castShadow = true;
+                        node.receiveShadow = true;
+                        if (node.material) {
+                            originalMaterials.push(node.material);
+                        }
+                    }
+                });
+
+                scene.add(bagModel);
+                loaderEl.style.opacity = '0';
+                setTimeout(() => loaderEl.style.display = 'none', 500);
+            },
+            undefined,
+            (error) => {
+                console.error('GLB yüklenirken hata oluştu:', error);
+                loaderEl.textContent = "3D Model Yüklenemedi (Yedek Görsel Modu)";
+            }
+        );
+
+        // --- 4. Color Swatches Interactivity ---
+        const swatches = document.getElementById('leather-swatches');
+        swatches.addEventListener('click', (e) => {
+            const swatch = e.target.closest('.swatch');
+            if (!swatch) return;
+
+            // Swatch UI active state
+            document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+            swatch.classList.add('active');
+
+            const hexColor = swatch.getAttribute('data-color');
+
+            // Apply color to GLB model
+            if (bagModel) {
+                bagModel.traverse((node) => {
+                    if (node.isMesh && node.material) {
+                        // We target meshes that look like the bag body
+                        // Or simply tint all primary leather materials for full demo
+                        if (node.name.toLowerCase().includes('body') || node.name.toLowerCase().includes('leather') || node.name.toLowerCase().includes('bag') || originalMaterials.length < 5) {
+                            node.material.color.set(hexColor);
+                            node.material.roughness = 0.25;
+                            node.material.metalness = 0.1;
+                        }
+                    }
+                });
+            }
+        });
+
+        // --- 5. Resize Event ---
+        window.addEventListener('resize', () => {
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(width, height);
+        });
+
+        // --- 6. Animation Loop ---
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Auto rotate if user is not dragging
+            if (bagModel && !controls.state == -1) {
+                bagModel.rotation.y += 0.003;
+            }
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+</body>
+</html>
